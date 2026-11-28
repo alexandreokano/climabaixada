@@ -2,6 +2,24 @@
 
 Formato: o que mudou, quando e se foi confirmado.
 
+## 2026-11-28 · Frase do dia: trovoada e chuva forte separadas (só texto)
+
+**Motivo:** o motivo "risco de trovoadas ou chuva forte" aparecia mesmo quando só havia chuva acumulada de 10 mm ou mais, sem trovoada. O 🔴 estava certo, mas a frase sugeria raios que não estavam previstos. Segurança primeiro: o texto não pode afirmar um risco que a previsão não indica.
+
+**Mudança (`avaliar-dia.mjs`, função `avaliarDia`):**
+- Trovoada prevista gera "risco de trovoadas". Chuva de 10 mm ou mais no dia gera "chuva forte". Os dois juntos geram as duas frases.
+
+**Não mudou:** nenhum limite, cor ou veredito. `k` e `s` continuam iguais, assim como os motivos da lista `vermelhos`.
+
+**Testes:** `avaliar-dia.test.mjs` com 16 casos (1 novo: "trovoada e chuva forte têm frases separadas"; 2 antigos atualizados para a frase nova). Suíte completa: 121 aprovados, 0 falhas (`node --test`, 28/11). Prova de regressão: (anote aqui o resultado do Passo A).
+
+**Ainda não coberto:**
+- ❓ O `dados.json` publicado ainda traz a frase antiga até a próxima rodada do `gerar-dados.mjs`.
+- ❓ Conferir na tela, depois dessa rodada, que o 🔴 continua igual e a frase nova aparece.
+
+**Como desfazer:** `git revert` do commit desta entrada.
+
+
 ## 2026-11-28 · Motivos do 🔴 com rótulo da atividade (só exibição)
 
 **Motivo:** nas abas que juntam caiaque e surfe (Resumão, Pesca, Navio na Área e Praia), o mesmo texto aparecia duas vezes com limites diferentes (ex.: "ondas de 1,98 m (limite: 1 m)" e "(limite: 1,5 m)") sem dizer de qual atividade era cada um. Isso parecia repetição ou erro. Segurança primeiro: mostrar de qual atividade vem cada motivo, sem esconder nenhum.
