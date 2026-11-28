@@ -919,7 +919,8 @@ function motivosVermelhos(d,sub){
   const k=lista(v.k,d.k),s=lista(v.s,d.s);
   if(sub=='surfe')return s;
   if(sub=='caiaque')return k;
-  return [...new Set([...k,...s])];
+  const r=[...k.map(t=>(s.includes(t)?'Caiaque e surfe: ':'Caiaque: ')+t),...s.filter(t=>!k.includes(t)).map(t=>'Surfe: '+t)];
+  return [...new Set(r)];
 }
 /*SEMAFORO-FIM*/
 function hourInfo(di,h){
