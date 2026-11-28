@@ -24,7 +24,9 @@ export function avaliarDia({ vento, raj, precip, prob, trov, onda, per, ondaMin,
   }
   if (per != null && per < 6 && vento >= 8) { k = Math.max(k, 1); motivos.push('mar curto e batido'); }
   if (trov || (precip != null && precip >= 10)) {
-    k = 2; motivos.push('risco de trovoadas ou chuva forte');
+    k = 2;
+    if (trov) motivos.push('risco de trovoadas');
+    if (precip != null && precip >= 10) motivos.push('chuva forte');
     if (trov) vermelhos.k.push('trovoada prevista');
     if (precip != null && precip >= 10) vermelhos.k.push('chuva de ' + fmt(precip) + ' mm no dia (limite: 10 mm)');
   }
