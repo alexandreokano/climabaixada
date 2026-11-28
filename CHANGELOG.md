@@ -11,7 +11,7 @@ Formato: o que mudou, quando e se foi confirmado.
 
 **Não mudou:** nenhum limite, cor ou veredito. `k` e `s` continuam iguais, assim como os motivos da lista `vermelhos`.
 
-**Testes:** `avaliar-dia.test.mjs` com 16 casos (1 novo: "trovoada e chuva forte têm frases separadas"; 2 antigos atualizados para a frase nova). Suíte completa: 121 aprovados, 0 falhas (`node --test`, 28/11). Prova de regressão: (anote aqui o resultado do Passo A).
+**Testes:** `avaliar-dia.test.mjs` com 16 casos (1 novo: "trovoada e chuva forte têm frases separadas"; 2 antigos atualizados para a frase nova). Suíte completa: 121 aprovados, 0 falhas (`node --test`, 28/11). Prova de regressão: Prova de regressão feita em 28/11: com o `avaliar-dia.mjs` da versão anterior (`e5b8da4`), 3 testes falharam e 13 passaram; com a versão atual, 16 passaram e 0 falharam.
 
 **Ainda não coberto:**
 - ❓ O `dados.json` publicado ainda traz a frase antiga até a próxima rodada do `gerar-dados.mjs`.
