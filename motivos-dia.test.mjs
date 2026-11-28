@@ -19,14 +19,22 @@ test('Surf mostra só os motivos do surfe; Caiaque só os do caiaque', () => {
   assert.deepEqual(motivosVermelhos(dia(), 'caiaque'), [OND, CHU]);
 });
 
-test('outras abas juntam caiaque e surfe, sem repetir, caiaque primeiro', () => {
-  for (const sub of OUTRAS) assert.deepEqual(motivosVermelhos(dia(), sub), [OND, CHU], sub);
+test('outras abas juntam caiaque e surfe, com rótulo, sem repetir, caiaque primeiro', () => {
+  for (const sub of OUTRAS)
+    assert.deepEqual(motivosVermelhos(dia(), sub), ['Caiaque: ' + OND, 'Caiaque e surfe: ' + CHU], sub);
+});
+
+test('motivo só do surfe leva o rótulo Surfe, depois dos do caiaque', () => {
+  const ONS = 'ondas de 1,98 m (limite: 1,5 m)';
+  const d = dia({ vermelhos: { k: [OND], s: [ONS] } });
+  for (const sub of OUTRAS)
+    assert.deepEqual(motivosVermelhos(d, sub), ['Caiaque: ' + OND, 'Surfe: ' + ONS], sub);
 });
 
 test('atividade que não é 🔴 não mostra motivo, mesmo que o campo tenha texto', () => {
   const d = dia({ s: 1, vermelhos: { k: [OND], s: ['texto velho'] } });
   assert.deepEqual(motivosVermelhos(d, 'surfe'), []);
-  assert.deepEqual(motivosVermelhos(d, 'resumo'), [OND]);
+  assert.deepEqual(motivosVermelhos(d, 'resumo'), ['Caiaque: ' + OND]);
   assert.deepEqual(motivosVermelhos(dia({ k: 0, s: 0 }), 'resumo'), []);
 });
 
