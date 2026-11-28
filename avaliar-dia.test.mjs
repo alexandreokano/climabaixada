@@ -67,7 +67,7 @@ test('mar curto (período < 6 s) com vento >= 8 nós: caiaque amarelo; com vento
 test('chuva e trovoada', () => {
   const a = dia({ precip: 10 });
   assert.deepEqual(ks(a), [2, 2]);
-  assert.deepEqual(a.motivos, ['risco de trovoadas ou chuva forte']);
+  assert.deepEqual(a.motivos, ['chuva forte']);
   const b = dia({ precip: 2 });
   assert.deepEqual(ks(b), [1, 1]);
   assert.deepEqual(b.motivos, ['pancadas de chuva']);
@@ -96,6 +96,13 @@ test('motivos saem na ordem: vento, onda, chuva', () => {
   assert.deepEqual(r.motivos, [
     'vento/rajadas acima do limite do caiaque',
     'ondas acima de 1,0 m',
-    'risco de trovoadas ou chuva forte'
+    'chuva forte'
   ]);
+});
+test('trovoada e chuva forte têm frases separadas', () => {
+  assert.deepEqual(dia({ trov: true }).motivos, ['risco de trovoadas']);
+  assert.deepEqual(dia({ precip: 12 }).motivos, ['chuva forte']);
+  assert.deepEqual(dia({ trov: true, precip: 12 }).motivos, ['risco de trovoadas', 'chuva forte']);
+  assert.deepEqual(ks(dia({ trov: true })), [2, 2]);
+  assert.deepEqual(ks(dia({ precip: 12 })), [2, 2]);
 });
