@@ -2,6 +2,30 @@
 
 Formato: o que mudou, quando e se foi confirmado.
 
+## 2026-11-28 · Motivos do 🔴 com rótulo da atividade (só exibição)
+
+**Motivo:** nas abas que juntam caiaque e surfe (Resumão, Pesca, Navio na Área e Praia), o mesmo texto aparecia duas vezes com limites diferentes (ex.: "ondas de 1,98 m (limite: 1 m)" e "(limite: 1,5 m)") sem dizer de qual atividade era cada um. Isso parecia repetição ou erro. Segurança primeiro: mostrar de qual atividade vem cada motivo, sem esconder nenhum.
+
+**Mudança (`index.html`, função `motivosVermelhos`):**
+- Nas abas que juntam as duas atividades, cada motivo leva rótulo: `Caiaque: ...` ou `Surfe: ...`.
+- Se o texto for idêntico nas duas atividades, aparece uma vez só, como `Caiaque e surfe: ...`.
+- Ordem: motivos do caiaque primeiro, depois os do surfe.
+- Surf e Caiaque continuam **sem rótulo** (mostram só os próprios motivos).
+
+**Não mudou:** nenhuma regra, limite, cor ou veredito. É só o texto que explica o 🔴.
+
+**Testes:** `motivos-dia.test.mjs` atualizado e com 1 teste novo ("motivo só do surfe leva o rótulo Surfe"). `node --test` em 28/11: 120 aprovados, 0 falhas.
+
+**Conferido na tela (28/11):** capturas mostraram os rótulos nas abas agregadas e nenhum rótulo em Surf e Caiaque.
+
+**Ainda não coberto:**
+- ❓ Prova de regressão não feita: ninguém viu o teste novo falhar antes da mudança.
+- ❓ A renderização na tela não tem teste automático (o teste cobre a regra e a ligação com a legenda).
+- 🔎 O commit `67f905c` versionou `motivos-dia-backup.bak`, um arquivo sem uso. Fica para remover num commit separado.
+
+**Como desfazer:** `git revert` do commit desta entrada.
+
+
 ## 2026-11-28 · Texto da aba Navio na Área não sugere mais "remar nas horas verdes"
 
 **Motivo:** a dica dizia "Prefira remar nas horas verdes". Mas o verde dessa faixa só indica estar fora das janelas estimadas de manobras de navios. Em dia 🔴 (ondas de 1,98 m e 18 mm de chuva) havia quadradinhos verdes, e o texto podia sugerir uma hora boa para remar. Segurança primeiro.
