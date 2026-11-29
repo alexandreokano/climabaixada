@@ -1,6 +1,6 @@
 {
   "versao": 1,
-  "avaliado_em": "2026-11-29T14:58:54-03:00",
+  "avaliado_em": "2026-11-29T16:34:17-03:00",
   "boletim_cetesb": "2026-11-26",
   "dias": [
     {
@@ -66,15 +66,14 @@
       "s": 1,
       "vermelhos": {
         "k": [
-          "rajadas de 22,9 nós (limite: 20)",
           "ondas de 1,04 m (limite: 1 m)"
         ],
         "s": []
       },
-      "vento": "W até 6 nós (rajadas até 23 nós)",
+      "vento": "W até 6 nós (rajadas até 18 nós)",
       "ondas": "até 1,0 m · 7 s",
       "chuva": "chuvisqueiro de vez em quando, cerca de 2,1 mm (tá armando chuva, 79%)",
-      "txt": "Não navegue: vento/rajadas acima do limite do caiaque; ondas acima de 1,0 m; pancadas de chuva. Confirme a tábua de marés antes de sair."
+      "txt": "Não navegue: vento moderado ou rajadas; ondas acima de 1,0 m; pancadas de chuva. Confirme a tábua de marés antes de sair."
     },
     {
       "date": "2026-12-03",
