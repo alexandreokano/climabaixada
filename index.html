@@ -782,6 +782,10 @@ const REGRAS=Object.freeze({
   surfOndaGrande:1.5,surfOndaLimite:1.0,surfOndaPouca:0.3,
   surfVentoVermelho:18,surfVentoOnshoreVermelho:15,surfChuva:2,
   terralDe:292,terralAte:68,
+  /* regras do DIA: o avaliar-dia.mjs lê daqui (nós, m, s, mm no dia, graus) */
+  diaRajadaAmarela:15,diaOndaAmarela:0.8,diaPeriodoVento:8,
+  diaChuvaAmarelo:2,diaChuvaVermelho:10,diaSurfOndaPouca:0.4,
+  diaSulDe:100,diaSulAte:260,divergeOnda:0.3,divergeVento:4,
   trovoadaCodigo:95,probChuva:60                           /* weather_code >= 95 = trovoada; % de chance de chuva */
 });
 const num=v=>typeof v=='number'&&isFinite(v)?v:null;
