@@ -50,3 +50,10 @@ test('dado ausente ou inválido vira ⚪', () => {
   assert.equal(nivelDoDia(dia(0, 7), 'praia'), 3);
   assert.equal(nivelDoDia(dia(0, 0), undefined), 0);
 });
+
+
+test('cola: o cartão "Avaliação do Capitão" do Resumão usa nivelDoDia', () => {
+  assert.ok(html.includes(`COL[nivelDoDia(D,'resumo')]}"><h2>`), 'a cor do cartão não chama nivelDoDia');
+  assert.ok(html.includes(`EMO[nivelDoDia(D,'resumo')]} Avaliação do Capitão da Baixada`), 'o emoji do cartão não chama nivelDoDia');
+  assert.ok(!html.includes(`EMO[D.k]} Avaliação do Capitão da Baixada`), 'o cartão ainda usa só o caiaque');
+});

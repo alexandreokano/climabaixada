@@ -2,6 +2,21 @@
 
 Formato: o que mudou, quando e se foi confirmado.
 
+## 2026-11-29 · Cartão "Avaliação do Capitão" do Resumão mostra o pior entre caiaque e surfe
+
+**Motivo:** o cartão do topo do Resumão usava só o caiaque (`D.k`) na cor e no emoji. Com o surfe pior que o caiaque, o cartão ficava mais otimista que o veredito do surfe. Segurança primeiro: nenhum derivado pode ser mais otimista que o veredito.
+
+**Mudanças (`index.html`, `resumo()`):**
+- A cor e o emoji do cartão chamam `nivelDoDia(D,'resumo')`, a mesma função da bola do dia. 🔴 vence ⚪ e ⚪ nunca vira "seguro".
+- Os cartões individuais Caiaque e Surfe não mudaram.
+
+**Testes:** 1 caso novo em `nivel-dia.test.mjs` (falhava antes, passa depois). Total: 122 aprovados, 0 falhas.
+
+**Ainda não coberto:** a renderização do cartão não tem teste automático. O teste cobre só a ligação.
+
+**Como desfazer:** voltar ao `index-backup.html`.
+
+
 ## 2026-11-28 · Frase do dia: trovoada e chuva forte separadas (só texto)
 
 **Motivo:** o motivo "risco de trovoadas ou chuva forte" aparecia mesmo quando só havia chuva acumulada de 10 mm ou mais, sem trovoada. O 🔴 estava certo, mas a frase sugeria raios que não estavam previstos. Segurança primeiro: o texto não pode afirmar um risco que a previsão não indica.
