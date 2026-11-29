@@ -163,10 +163,10 @@ const dias = datas.map(date => {
   const lbl = NOMES[new Date(date + 'T12:00:00Z').getUTCDay()] + ' ' + dd;
   const veredito = ['Condições favoráveis', 'Atenção', 'Não navegue'][k];
   const extra = [];
-  if (sul && vento >= 12) extra.push('Vento sul acima de 12 nós: confira a maré; se estiver vazante, evite a Fortaleza da Barra e o Deck do Pescador.');
+  if (sul && vento >= 12 && !canalInfo) extra.push('Vento sul acima de 12 nós: confira a maré; se estiver vazante, evite a Fortaleza da Barra e o Deck do Pescador.');
   if (diverge) extra.push('Os modelos divergem: adotei o mais conservador.');
   if (parcial) extra.push('Só parte dos modelos respondeu: avaliação menos conservadora.');
-  if (canalInfo) extra.push(`⚠️ Efeito canal: vazante com vento sul de ${r0(canalInfo.vento)} nós por volta das ${canalInfo.hora}h. Evite a Fortaleza da Barra e o Deck do Pescador.`);  
+  if (canalInfo) extra.push(`⚠️ Efeito canal: vazante com vento sul acima de 12 nós por volta das ${canalInfo.hora}h. Evite a Fortaleza da Barra e o Deck do Pescador.`);  
   extra.push('Confirme a tábua de marés antes de sair.');
 
   if (vento == null || onda == null || precip == null) {
