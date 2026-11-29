@@ -2,7 +2,8 @@
    Mudou uma regra? Atualize avaliar-dia.test.mjs e registre a mudança no CHANGELOG.md.
    Níveis: 0 verde, 1 amarelo, 2 vermelho. Vento e rajada em nós, onda em m, período em s, chuva em mm.
    `vermelhos` lista, por atividade, o que causou o 🔴 (valor e limite). Sai das MESMAS condições que definem a cor. */
-export function avaliarDia({ vento, raj, precip, prob, trov, onda, per, ondaMin, ventoMin, dir }) {
+export function avaliarDia({ vento, raj, precip, prob, trov, onda, per, ondaMin, ventoMin, dir, canal }) {
+
   const sul = dir != null && dir > 100 && dir < 260;
   const motivos = [];
   const vermelhos = { k: [], s: [] };
@@ -31,6 +32,13 @@ export function avaliarDia({ vento, raj, precip, prob, trov, onda, per, ondaMin,
     if (precip != null && precip >= 10) vermelhos.k.push('chuva de ' + fmt(precip) + ' mm no dia (limite: 10 mm)');
   }
   else if ((precip != null && precip >= 2) || (prob != null && prob >= 60)) { k = Math.max(k, 1); motivos.push('pancadas de chuva'); }
+
+  // Efeito canal: vazante (ou maré parada/indefinida) com vento sul acima de 12 nós em alguma hora de 05h a 17h.
+  // `canal` vem calculado fora (efeito-canal.mjs). Só sobe o caiaque para 🔴; nunca desce. Só o valor true conta.
+  if (canal === true) {
+    k = 2; motivos.push('efeito canal: vazante com vento sul');
+    vermelhos.k.push('efeito canal: vazante com vento sul acima de 12 nós (Fortaleza da Barra e Deck do Pescador)');
+  }
 
   // ----- Surfe iniciante
   let s = 0;

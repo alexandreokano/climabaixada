@@ -113,3 +113,25 @@ test('chuva: 9,9 mm no dia não é vermelho (limite é 10 mm)', () => {
   assert.deepEqual(ks(a), [1, 1]);
   assert.deepEqual(a.motivos, ['pancadas de chuva']);
 });
+
+
+test('efeito canal: canal=true põe o caiaque em 🔴 com motivo; surfe não muda', () => {
+  const r = dia({ canal: true });
+  assert.deepEqual(ks(r), [2, 0]);
+  assert.ok(r.vermelhos.k.some(t => t.includes('efeito canal')));
+  assert.deepEqual(r.vermelhos.s, []);
+});
+
+test('efeito canal: ausente, null ou false não muda nada (compatibilidade)', () => {
+  for (const canal of [undefined, null, false]) {
+    const r = dia({ canal });
+    assert.deepEqual(ks(r), [0, 0]);
+    assert.deepEqual(r.vermelhos, { k: [], s: [] });
+  }
+});
+
+test('efeito canal: soma ao motivo existente e nunca rebaixa um dia já 🔴', () => {
+  const r = dia({ vento: 16, ventoMin: 16, canal: true });
+  assert.equal(r.k, 2);
+  assert.equal(r.vermelhos.k.length, 2);
+});
