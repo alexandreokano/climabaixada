@@ -2,6 +2,160 @@
 
 Formato: o que mudou, quando e se foi confirmado.
 
+## 2026-11-29 · Texto do aviso de efeito canal (sem mudança de regra)
+
+**Motivo:** o aviso no `dados.json` podia citar "se estiver vazante" mesmo quando o gerador já sabia, pela tábua de marés, que o efeito canal estava ativo. O texto foi acertado para não contradizer o cálculo.
+
+**Mudanças (`gerar-dados.mjs`, commit `979c761`):**
+- O aviso agora diz "acima de 12 nós", igual ao limite da regra.
+- A frase genérica "se estiver vazante" só aparece quando **não** há `canalInfo` (sem canal calculado).
+
+**Nenhuma regra de segurança mudou.** `avaliar-dia.mjs`, `efeito-canal.mjs` e o semáforo do `index.html` ficaram como estavam. Os níveis 🟢🟡🔴 não mudaram.
+
+**Testes (commit `00e8569`):** 2 casos novos em `gerar-canal.test.mjs`, que travam a redação do aviso e a condição da frase genérica.
+- Na versão antiga (`84824c6`): 1 passou e 2 falharam, como esperado.
+- Na versão atual: 3 passaram, 0 falharam.
+- Suíte completa: **145 aprovados, 0 falhas**.
+
+**Conferido no `dados.json` publicado pelo workflow (commit `3406b7b`):**
+- ✅ `grep -c "acima de 12 nós por volta das" dados.json` = 1.
+- ✅ `grep -c "se estiver vazante" dados.json` = 0.
+- Isso mostra que a Action leu `mares.json` e `efeito-canal.mjs` e gerou o aviso com horário.
+
+**Como desfazer:** `git revert 979c761 00e8569`.
+
+
+## 2026-11-29 · Efeito canal entra no veredito do dia (caiaque)
+
+**Motivo:** a regra da hora já punha o caiaque em 🔴 com vazante e vento sul acima de 12 nós, mas o dia só escrevia um aviso e a cor não mudava. O dia podia sair mais otimista que as suas horas. Segurança primeiro: o dia nunca pode ser mais otimista que as suas horas.
+
+**Mudanças:**
+- `efeito-canal.mjs`: `efeitoCanal`, `canalDoDia`, `horasVento` e `estadoPadrao`. Vento acima de 12 nós, direção de 112° a 248°, maré avaliada no meio da hora, janela de 05h às 17h, pior caso entre os modelos.
+- `avaliar-dia.mjs`: recebe `canal`; só `canal === true` sobe o caiaque para 🔴 (nunca desce, e o surfe não muda).
+- `gerar-dados.mjs`: guarda as horas de vento de cada modelo, lê o `mares.json` e passa `canal` ao `avaliarDia`. Acrescenta aviso no texto do dia.
+- Sem `mares.json` legível, a maré fica indefinida e conta como vazante (lado conservador).
+
+**Efeito esperado:** o caiaque pode sair 🔴 onde antes saía 🟢 ou 🟡. Nenhum dia fica mais otimista. O surfe não muda.
+
+**Testes:** `efeito-canal.test.mjs` (canalDoDia, horasVento), `avaliar-dia` com `canal` e `gerar-canal.test.mjs` (ligação com o gerador). Total: 143 aprovados, 0 falhas.
+Comparação com o gerador antigo, com a mesma previsão: só 03/12 mudou, ganhando o motivo do efeito canal. `k`, `s` e `cetesb` ficaram iguais.
+
+**Ainda não coberto:**
+- 🔎 Nenhum dia real mostrou o canal subindo a cor, porque 03/12 já era 🔴. Essa subida só está provada pelos testes.
+- 🔎 A janela do canal começa às 05h e o vento do dia, às 06h. Um vento sul forte às 05h pode ligar o 🔴 sem aparecer no vento mostrado do dia. É conservador.
+- 🔎 O `mares.json` vai até 31/12/2027. Depois disso o estado é indefinido, vale como vazante, e todo dia com vento sul acima de 12 nós vira 🔴.
+- ❓ O texto do dia repete o aviso de maré e arredonda o vento ("12 nós" para um valor acima de 12). Ajuste fica para outro commit.
+
+**Como desfazer:** `git revert` do commit desta entrada.
+
+
+## 2026-11-29 · dados.yml: execução fica vermelha quando a geração de dados falha
+
+**Motivo:** em 29/11, às 04:42, o `gerar-dados.mjs` falhou (`UND_ERR_CONNECT_TIMEOUT` no `api.open-meteo.com`, 10 tentativas). O script manteve o `dados.json` anterior, como deveria. Mas, por causa do `continue-on-error`, o Actions mostrou ✅ verde, e ninguém foi avisado. A falha só foi percebida 6 h depois, pelo aviso DESATUALIZADO no site.
+
+**Mudanças (`.github/workflows/dados.yml`):**
+- O passo "Gerar dados.json" ganhou `id: gerar`.
+- Novo passo final, "Avisar se a geração falhou". Se `steps.gerar.outcome == 'failure'`, ele registra um erro e termina com `exit 1`. A CETESB e a publicação continuam rodando antes disso.
+
+**Testes:** sem teste automático, porque é configuração de workflow. Esta mudança não altera nenhuma regra de segurança.
+
+**Ainda não verificado:** o caminho de falha (execução vermelha e e-mail) só será visto na próxima falha real do Open-Meteo.
+
+**Como desfazer:** `git revert` do commit desta mudança.
+
+
+## 2026-11-29 · Cartão "Avaliação do Capitão" do Resumão mostra o pior entre caiaque e surfe
+
+**Motivo:** o cartão do topo do Resumão usava só o caiaque (`D.k`) na cor e no emoji. Com o surfe pior que o caiaque, o cartão ficava mais otimista que o veredito do surfe. Segurança primeiro: nenhum derivado pode ser mais otimista que o veredito.
+
+**Mudanças (`index.html`, `resumo()`):**
+- A cor e o emoji do cartão chamam `nivelDoDia(D,'resumo')`, a mesma função da bola do dia. 🔴 vence ⚪ e ⚪ nunca vira "seguro".
+- Os cartões individuais Caiaque e Surfe não mudaram.
+
+**Testes:** 1 caso novo em `nivel-dia.test.mjs` (falhava antes, passa depois). Total: 122 aprovados, 0 falhas.
+
+**Ainda não coberto:** a renderização do cartão não tem teste automático. O teste cobre só a ligação.
+
+**Como desfazer:** voltar ao `index-backup.html`.
+
+
+## 2026-11-28 · Frase do dia: trovoada e chuva forte separadas (só texto)
+
+**Motivo:** o motivo "risco de trovoadas ou chuva forte" aparecia mesmo quando só havia chuva acumulada de 10 mm ou mais, sem trovoada. O 🔴 estava certo, mas a frase sugeria raios que não estavam previstos. Segurança primeiro: o texto não pode afirmar um risco que a previsão não indica.
+
+**Mudança (`avaliar-dia.mjs`, função `avaliarDia`):**
+- Trovoada prevista gera "risco de trovoadas". Chuva de 10 mm ou mais no dia gera "chuva forte". Os dois juntos geram as duas frases.
+
+**Não mudou:** nenhum limite, cor ou veredito. `k` e `s` continuam iguais, assim como os motivos da lista `vermelhos`.
+
+**Testes:** `avaliar-dia.test.mjs` com 16 casos (1 novo: "trovoada e chuva forte têm frases separadas"; 2 antigos atualizados para a frase nova). Suíte completa: 121 aprovados, 0 falhas (`node --test`, 28/11). Prova de regressão: Prova de regressão feita em 28/11: com o `avaliar-dia.mjs` da versão anterior (`e5b8da4`), 3 testes falharam e 13 passaram; com a versão atual, 16 passaram e 0 falharam.
+
+**Ainda não coberto:**
+- ❓ O `dados.json` publicado ainda traz a frase antiga até a próxima rodada do `gerar-dados.mjs`.
+- ❓ Conferir na tela, depois dessa rodada, que o 🔴 continua igual e a frase nova aparece.
+
+**Como desfazer:** `git revert` do commit desta entrada.
+
+
+## 2026-11-28 · Motivos do 🔴 com rótulo da atividade (só exibição)
+
+**Motivo:** nas abas que juntam caiaque e surfe (Resumão, Pesca, Navio na Área e Praia), o mesmo texto aparecia duas vezes com limites diferentes (ex.: "ondas de 1,98 m (limite: 1 m)" e "(limite: 1,5 m)") sem dizer de qual atividade era cada um. Isso parecia repetição ou erro. Segurança primeiro: mostrar de qual atividade vem cada motivo, sem esconder nenhum.
+
+**Mudança (`index.html`, função `motivosVermelhos`):**
+- Nas abas que juntam as duas atividades, cada motivo leva rótulo: `Caiaque: ...` ou `Surfe: ...`.
+- Se o texto for idêntico nas duas atividades, aparece uma vez só, como `Caiaque e surfe: ...`.
+- Ordem: motivos do caiaque primeiro, depois os do surfe.
+- Surf e Caiaque continuam **sem rótulo** (mostram só os próprios motivos).
+
+**Não mudou:** nenhuma regra, limite, cor ou veredito. É só o texto que explica o 🔴.
+
+**Testes:** `motivos-dia.test.mjs` atualizado e com 1 teste novo ("motivo só do surfe leva o rótulo Surfe"). `node --test` em 28/11: 120 aprovados, 0 falhas.
+
+**Conferido na tela (28/11):** capturas mostraram os rótulos nas abas agregadas e nenhum rótulo em Surf e Caiaque.
+
+**Ainda não coberto:**
+- ❓ Prova de regressão não feita: ninguém viu o teste novo falhar antes da mudança.
+- ❓ A renderização na tela não tem teste automático (o teste cobre a regra e a ligação com a legenda).
+- 🔎 O commit `67f905c` versionou `motivos-dia-backup.bak`, um arquivo sem uso. Fica para remover num commit separado.
+
+**Como desfazer:** `git revert` do commit desta entrada.
+
+
+## 2026-11-28 · Texto da aba Navio na Área não sugere mais "remar nas horas verdes"
+
+**Motivo:** a dica dizia "Prefira remar nas horas verdes". Mas o verde dessa faixa só indica estar fora das janelas estimadas de manobras de navios. Em dia 🔴 (ondas de 1,98 m e 18 mm de chuva) havia quadradinhos verdes, e o texto podia sugerir uma hora boa para remar. Segurança primeiro.
+
+**Mudança (`index.html`, função `trafego`):** a frase passou a dizer: "Verde aqui só quer dizer menos navios, não que o mar está bom para remar. Confira o veredito do dia e, em qualquer hora, fique longe do canal."
+
+**Não mudou:** nenhuma regra, limite ou cor. É só texto.
+
+**Testes:** sem teste novo (não é regra de segurança). `node --test`: 119 aprovados, 0 falhas.
+
+**Ainda não coberto:** nenhum teste verifica este texto. Confirmado por `grep`: 0 resultados para a frase antiga e 1 para a nova.
+
+**Como desfazer:** `git revert` do commit desta entrada.
+
+
+## 2026-11-28 · Motivo do 🔴 mostrado na tela (só exibição)
+
+**Motivo:** em dia 🔴 o usuário via o veredito sem saber o porquê. Segurança primeiro: mostrar a causa real, sem inventar e sem suavizar.
+
+**Mudanças:**
+- `dados.json`: campo `vermelhos` (`{ "k": [...], "s": [...] }`) nos dias avaliados (5 dias na conferência).
+- `index.html`: função `motivosVermelhos(d, sub)`. Surf e Caiaque mostram só os próprios motivos; as demais abas juntam os dois sem repetir. Não mostra nada em dia que não seja 🔴, em dia `auto`/`ext` ou com dado inválido.
+- A legenda da bola do dia usa a mesma função (fonte única).
+- Nenhuma regra de segurança foi alterada: nenhum veredito mudou, só o texto que explica.
+
+**Testes:** `motivos-dia.test.mjs` (novo). Suíte completa: 119 de 119 passando.
+
+**Conferência na tela (28/11):** Surf, Caiaque, Resumão, Navio na Área e Praia no dia 01/12. O Surf 🟡 não herdou o motivo do Caiaque 🔴.
+
+**Limites e pendências:**
+- A exibição na tela foi conferida só a olho, sem teste automático.
+- Navio na Área mostra "ondas de 1,98 m" duas vezes (limites de 1 m e 1,5 m). É correto, mas pode parecer repetição.
+- O texto "Prefira remar nas horas verdes" (Navio na Área) ainda não foi revisado para dia 🔴.
+
+
 ## 2026-11-27 · Regra do dia alinhada à regra da hora (mais conservadora)
 
 **Motivo:** o veredito do dia (`avaliar-dia.mjs`) era mais otimista que o veredito por hora (`REGRAS` no `index.html`) em quatro faixas. Segurança primeiro: o dia nunca pode ser mais otimista que as suas horas.
