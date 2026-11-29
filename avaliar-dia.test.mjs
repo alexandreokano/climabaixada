@@ -99,10 +99,17 @@ test('motivos saem na ordem: vento, onda, chuva', () => {
     'chuva forte'
   ]);
 });
+
 test('trovoada e chuva forte têm frases separadas', () => {
   assert.deepEqual(dia({ trov: true }).motivos, ['risco de trovoadas']);
   assert.deepEqual(dia({ precip: 12 }).motivos, ['chuva forte']);
   assert.deepEqual(dia({ trov: true, precip: 12 }).motivos, ['risco de trovoadas', 'chuva forte']);
   assert.deepEqual(ks(dia({ trov: true })), [2, 2]);
   assert.deepEqual(ks(dia({ precip: 12 })), [2, 2]);
+});
+
+test('chuva: 9,9 mm no dia não é vermelho (limite é 10 mm)', () => {
+  const a = dia({ precip: 9.9 });
+  assert.deepEqual(ks(a), [1, 1]);
+  assert.deepEqual(a.motivos, ['pancadas de chuva']);
 });
