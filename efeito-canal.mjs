@@ -32,3 +32,19 @@ export function efeitoCanal(modelos, estadoDe) {
   }
   return pior;
 }
+
+
+/* Janela de horas avaliada no dia (inclusive). Fonte única: mudou? Atualize o teste e o CHANGELOG. */
+export const HORA_INI = 5;
+export const HORA_FIM = 17;
+
+/* Efeito canal de UM dia: só horas de `date` ('AAAA-MM-DD') entre HORA_INI e HORA_FIM.
+   Reaproveita efeitoCanal, que continua dono das regras de vento, direção e maré. */
+export function canalDoDia(modelos, date, estadoDe) {
+  const doDia = modelos.map(horas => horas.filter(h => {
+    if (!h || typeof h.hora !== 'string' || !h.hora.startsWith(date)) return false;
+    const hh = Number(h.hora.slice(11, 13));
+    return hh >= HORA_INI && hh <= HORA_FIM;
+  }));
+  return efeitoCanal(doDia, estadoDe);
+}
