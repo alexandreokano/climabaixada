@@ -49,19 +49,22 @@ const ESTADIOS = [[-23.600, -46.722], [-25.421, -49.259]];
 for (const [la, lo] of ESTADIOS) add('forecast16', la, lo, null, 16);
 
 async function get(url) {
+  let ultimo = '';
   for (let i = 1; i <= 3; i++) {
     const c = new AbortController();
     const t = setTimeout(() => c.abort(), 20000);
     try {
       const r = await fetch(url, { signal: c.signal, headers: { 'user-agent': UA } });
       if (r.ok) return await r.json();
+      const corpo = await r.text().catch(() => '');
+      ultimo = 'HTTP ' + r.status + (r.headers.get('retry-after') ? ' (Retry-After ' + r.headers.get('retry-after') + ' s)' : '') + (corpo ? ' ' + corpo.replace(/\s+/g, ' ').slice(0, 160) : '');
       if (r.status !== 429 && r.status < 500) throw new Error('HTTP ' + r.status);
     } catch (e) {
       if (i === 3) throw e;
     } finally { clearTimeout(t); }
     await sleep(2000 * i);
   }
-  throw new Error('Open-Meteo não respondeu');
+throw new Error('Open-Meteo não respondeu' + (ultimo ? ' - ' + ultimo : ''));
 }
 
 // Junta os modelos em uma única série por variável, no mesmo formato que o painel já lê
