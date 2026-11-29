@@ -2,6 +2,29 @@
 
 Formato: o que mudou, quando e se foi confirmado.
 
+## 2026-11-29 · Texto do aviso de efeito canal (sem mudança de regra)
+
+**Motivo:** o aviso no `dados.json` podia citar "se estiver vazante" mesmo quando o gerador já sabia, pela tábua de marés, que o efeito canal estava ativo. O texto foi acertado para não contradizer o cálculo.
+
+**Mudanças (`gerar-dados.mjs`, commit `979c761`):**
+- O aviso agora diz "acima de 12 nós", igual ao limite da regra.
+- A frase genérica "se estiver vazante" só aparece quando **não** há `canalInfo` (sem canal calculado).
+
+**Nenhuma regra de segurança mudou.** `avaliar-dia.mjs`, `efeito-canal.mjs` e o semáforo do `index.html` ficaram como estavam. Os níveis 🟢🟡🔴 não mudaram.
+
+**Testes (commit `00e8569`):** 2 casos novos em `gerar-canal.test.mjs`, que travam a redação do aviso e a condição da frase genérica.
+- Na versão antiga (`84824c6`): 1 passou e 2 falharam, como esperado.
+- Na versão atual: 3 passaram, 0 falharam.
+- Suíte completa: **145 aprovados, 0 falhas**.
+
+**Conferido no `dados.json` publicado pelo workflow (commit `3406b7b`):**
+- ✅ `grep -c "acima de 12 nós por volta das" dados.json` = 1.
+- ✅ `grep -c "se estiver vazante" dados.json` = 0.
+- Isso mostra que a Action leu `mares.json` e `efeito-canal.mjs` e gerou o aviso com horário.
+
+**Como desfazer:** `git revert 979c761 00e8569`.
+
+
 ## 2026-11-29 · Efeito canal entra no veredito do dia (caiaque)
 
 **Motivo:** a regra da hora já punha o caiaque em 🔴 com vazante e vento sul acima de 12 nós, mas o dia só escrevia um aviso e a cor não mudava. O dia podia sair mais otimista que as suas horas. Segurança primeiro: o dia nunca pode ser mais otimista que as suas horas.
