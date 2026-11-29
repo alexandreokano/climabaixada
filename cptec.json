@@ -1,78 +1,78 @@
 {
-  "gerado_em": "2026-11-29T07:44:12.173Z",
+  "gerado_em": "2026-11-29T17:59:15.505Z",
   "fonte": "CPTEC/INPE (servicos.cptec.inpe.br), cidade 4748 (Santos)",
-  "atualizacao_cptec": "2026-11-28",
+  "atualizacao_cptec": "2026-11-29",
   "parcial": false,
   "itens": [
     {
-      "date": "2026-11-28",
+      "date": "2026-11-29",
       "h": 9,
       "wh": 1,
-      "ws": 1.9,
-      "wvd": "NNW",
-      "agit": "Fraco"
-    },
-    {
-      "date": "2026-11-28",
-      "h": 15,
-      "wh": 0.9,
-      "ws": 1.6,
-      "wvd": "NNE",
-      "agit": "Fraco"
-    },
-    {
-      "date": "2026-11-28",
-      "h": 18,
-      "wh": 0.9,
-      "ws": 2.7,
-      "wvd": "ENE",
-      "agit": "Fraco"
-    },
-    {
-      "date": "2026-11-29",
-      "h": 9,
-      "wh": 0.9,
-      "ws": 2.1,
-      "wvd": "ENE",
+      "ws": 10.1,
+      "wvd": "E",
       "agit": "Fraco"
     },
     {
       "date": "2026-11-29",
       "h": 15,
-      "wh": 0.8,
-      "ws": 11.3,
+      "wh": 1,
+      "ws": 14.6,
       "wvd": "E",
       "agit": "Fraco"
     },
     {
       "date": "2026-11-29",
       "h": 18,
-      "wh": 1.1,
-      "ws": 16.7,
+      "wh": 1,
+      "ws": 14.2,
       "wvd": "E",
       "agit": "Fraco"
     },
     {
       "date": "2026-11-30",
       "h": 9,
-      "wh": 0.8,
-      "ws": 3.9,
+      "wh": 0.7,
+      "ws": 3.3,
       "wvd": "E",
       "agit": "Fraco"
     },
     {
       "date": "2026-11-30",
       "h": 15,
-      "wh": 0.8,
+      "wh": 0.7,
       "ws": 7.6,
-      "wvd": "E",
+      "wvd": "ESE",
       "agit": "Fraco"
     },
     {
       "date": "2026-11-30",
       "h": 18,
       "wh": 0.8,
-      "ws": 7.6,
+      "ws": 9.3,
+      "wvd": "E",
+      "agit": "Fraco"
+    },
+    {
+      "date": "2026-12-01",
+      "h": 9,
+      "wh": 0.7,
+      "ws": 4.9,
+      "wvd": "E",
+      "agit": "Fraco"
+    },
+    {
+      "date": "2026-12-01",
+      "h": 15,
+      "wh": 0.6,
+      "ws": 7.8,
+      "wvd": "ESE",
+      "agit": "Fraco"
+    },
+    {
+      "date": "2026-12-01",
+      "h": 18,
+      "wh": 0.6,
+      "ws": 4.3,
       "wvd": "E",
       "agit": "Fraco"
     }
