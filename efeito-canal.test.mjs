@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { efeitoCanal, estadoPadrao } from './efeito-canal.mjs';
+import { efeitoCanal, estadoPadrao, canalDoDia } from './efeito-canal.mjs';
 
 const h = (hh, vento, dir) => ({ hora: `2026-11-29T${hh}:00`, vento, dir });
 const vazante = () => 'vazante';
@@ -47,4 +47,31 @@ test('hora sem vento ou sem direção é ignorada, sem erro', () => {
 
 test('sem tábua de marés: estado indefinido, logo conservador', () => {
   assert.notEqual(efeitoCanal([[h('07', 14, 180)]], estadoPadrao(null)), null);
+});
+
+/* ---- canalDoDia: filtra o dia e a janela de 05h a 17h ---- */
+const hx = (data, hh, vento, dir) => ({ hora: `${data}T${hh}:00`, vento, dir });
+const DIA = '2026-11-29';
+
+test('canalDoDia: 05h e 17h entram; 04h e 18h ficam de fora', () => {
+  assert.deepEqual(canalDoDia([[hx(DIA, '05', 14, 180)]], DIA, vazante), { vento: 14, hora: '05' });
+  assert.deepEqual(canalDoDia([[hx(DIA, '17', 14, 180)]], DIA, vazante), { vento: 14, hora: '17' });
+  assert.equal(canalDoDia([[hx(DIA, '04', 14, 180)]], DIA, vazante), null);
+  assert.equal(canalDoDia([[hx(DIA, '18', 14, 180)]], DIA, vazante), null);
+});
+
+test('canalDoDia: hora de outro dia não conta', () => {
+  assert.equal(canalDoDia([[hx('2026-11-30', '08', 14, 180)]], DIA, vazante), null);
+});
+
+test('canalDoDia: pega o pior entre os modelos, só do dia pedido', () => {
+  const m1 = [hx(DIA, '07', 13, 180), hx('2026-11-30', '07', 25, 180)];
+  const m2 = [hx(DIA, '09', 16, 200)];
+  assert.deepEqual(canalDoDia([m1, m2], DIA, vazante), { vento: 16, hora: '09' });
+});
+
+test('canalDoDia: sem horas ou sem modelos = null; enchente não ativa', () => {
+  assert.equal(canalDoDia([], DIA, vazante), null);
+  assert.equal(canalDoDia([[]], DIA, vazante), null);
+  assert.equal(canalDoDia([[hx(DIA, '08', 20, 180)]], DIA, enchente), null);
 });
