@@ -25,6 +25,7 @@ jobs:
           node-version: 20
 
       - name: Gerar dados.json
+        id: gerar
         continue-on-error: true
         run: node gerar-dados.mjs
 
@@ -45,3 +46,9 @@ jobs:
           done
           exit 1
 
+
+      - name: Avisar se a geração falhou
+        if: steps.gerar.outcome == 'failure'
+        run: |
+          echo "::error::gerar-dados.mjs falhou; dados.json anterior mantido. Veja o passo Gerar dados.json."
+          exit 1

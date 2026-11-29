@@ -2,6 +2,21 @@
 
 Formato: o que mudou, quando e se foi confirmado.
 
+## 2026-11-29 · dados.yml: execução fica vermelha quando a geração de dados falha
+
+**Motivo:** em 29/11, às 04:42, o `gerar-dados.mjs` falhou (`UND_ERR_CONNECT_TIMEOUT` no `api.open-meteo.com`, 10 tentativas). O script manteve o `dados.json` anterior, como deveria. Mas, por causa do `continue-on-error`, o Actions mostrou ✅ verde, e ninguém foi avisado. A falha só foi percebida 6 h depois, pelo aviso DESATUALIZADO no site.
+
+**Mudanças (`.github/workflows/dados.yml`):**
+- O passo "Gerar dados.json" ganhou `id: gerar`.
+- Novo passo final, "Avisar se a geração falhou". Se `steps.gerar.outcome == 'failure'`, ele registra um erro e termina com `exit 1`. A CETESB e a publicação continuam rodando antes disso.
+
+**Testes:** sem teste automático, porque é configuração de workflow. Esta mudança não altera nenhuma regra de segurança.
+
+**Ainda não verificado:** o caminho de falha (execução vermelha e e-mail) só será visto na próxima falha real do Open-Meteo.
+
+**Como desfazer:** `git revert` do commit desta mudança.
+
+
 ## 2026-11-29 · Cartão "Avaliação do Capitão" do Resumão mostra o pior entre caiaque e surfe
 
 **Motivo:** o cartão do topo do Resumão usava só o caiaque (`D.k`) na cor e no emoji. Com o surfe pior que o caiaque, o cartão ficava mais otimista que o veredito do surfe. Segurança primeiro: nenhum derivado pode ser mais otimista que o veredito.
