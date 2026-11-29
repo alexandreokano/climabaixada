@@ -1,5 +1,6 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { avaliarDia } from './avaliar-dia.mjs';
+import { estadoPadrao, canalDoDia, horasVento } from './efeito-canal.mjs';
 
 const OUT = process.env.OUT || 'dados.json';
 const DAYS = +process.env.DAYS || 5;
@@ -57,6 +58,7 @@ const nums = (a, f) => a.map(x => x[f]).filter(v => typeof v === 'number');
 const max = a => (a.length ? Math.max(...a) : null);
 const mean = a => (a.length ? a.reduce((s, v) => s + v, 0) / a.length : null);
 const sum = a => a.reduce((s, v) => s + v, 0);
+const HORAS_VENTO = []; // horas brutas de vento (05h-17h) por modelo, para o efeito canal
 
 // Uma chamada traz vários modelos; os campos chegam com o modelo no fim (ex.: wind_speed_10m_ecmwf_ifs025)
 async function modelos(url, nomes, fields, principal) {
@@ -72,6 +74,7 @@ async function modelos(url, nomes, fields, principal) {
         continue;
       }
       res.push(byDay(sub, fields));
+      if (principal === 'wind_speed_10m') HORAS_VENTO.push(horasVento(sub));
       console.log('OK  ' + m);
     }
   } catch (e) {
@@ -134,6 +137,12 @@ function dirMedia(arr) {
   return (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
 }
 
+// Tábua de marés para o efeito canal. Sem ela, a maré fica "indefinida" e o aviso fica mais conservador.
+let MARES = null;
+try { MARES = JSON.parse(await readFile(new URL('./mares.json', import.meta.url), 'utf8')); }
+catch (e) { console.warn('::warning::mares.json não lido (' + e.message + '); maré indefinida: efeito canal conservador.'); }
+const estadoDe = estadoPadrao(MARES);
+
 const dias = datas.map(date => {
   const F = fc.map(m => m[date]).filter(Boolean);
   const O = mr.map(m => m[date]).filter(Boolean);
@@ -147,7 +156,8 @@ const dias = datas.map(date => {
   const ondaMin = O.length > 1 ? Math.min(...O.map(a => max(nums(a, 'wave_height')) ?? 0)) : onda;
   const ventoMin = F.length > 1 ? Math.min(...F.map(a => max(nums(a, 'wind_speed_10m')) ?? 0)) : vento;
   const dir = dirMedia(F);
-  const { k, s, vermelhos, motivos, sul, diverge } = avaliarDia({ vento, raj, precip, prob, trov, onda, per, ondaMin, ventoMin, dir });
+  const canalInfo = canalDoDia(HORAS_VENTO, date, estadoDe);
+  const { k, s, vermelhos, motivos, sul, diverge } = avaliarDia({ vento, raj, precip, prob, trov, onda, per, ondaMin, ventoMin, dir, canal: canalInfo !== null });
 
   const [dd, mm] = [date.slice(8, 10), date.slice(5, 7)];
   const lbl = NOMES[new Date(date + 'T12:00:00Z').getUTCDay()] + ' ' + dd;
@@ -156,6 +166,7 @@ const dias = datas.map(date => {
   if (sul && vento >= 12) extra.push('Vento sul acima de 12 nós: confira a maré; se estiver vazante, evite a Fortaleza da Barra e o Deck do Pescador.');
   if (diverge) extra.push('Os modelos divergem: adotei o mais conservador.');
   if (parcial) extra.push('Só parte dos modelos respondeu: avaliação menos conservadora.');
+  if (canalInfo) extra.push(`⚠️ Efeito canal: vazante com vento sul de ${r0(canalInfo.vento)} nós por volta das ${canalInfo.hora}h. Evite a Fortaleza da Barra e o Deck do Pescador.`);  
   extra.push('Confirme a tábua de marés antes de sair.');
 
   if (vento == null || onda == null || precip == null) {

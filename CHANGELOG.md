@@ -2,6 +2,30 @@
 
 Formato: o que mudou, quando e se foi confirmado.
 
+## 2026-11-29 · Efeito canal entra no veredito do dia (caiaque)
+
+**Motivo:** a regra da hora já punha o caiaque em 🔴 com vazante e vento sul acima de 12 nós, mas o dia só escrevia um aviso e a cor não mudava. O dia podia sair mais otimista que as suas horas. Segurança primeiro: o dia nunca pode ser mais otimista que as suas horas.
+
+**Mudanças:**
+- `efeito-canal.mjs`: `efeitoCanal`, `canalDoDia`, `horasVento` e `estadoPadrao`. Vento acima de 12 nós, direção de 112° a 248°, maré avaliada no meio da hora, janela de 05h às 17h, pior caso entre os modelos.
+- `avaliar-dia.mjs`: recebe `canal`; só `canal === true` sobe o caiaque para 🔴 (nunca desce, e o surfe não muda).
+- `gerar-dados.mjs`: guarda as horas de vento de cada modelo, lê o `mares.json` e passa `canal` ao `avaliarDia`. Acrescenta aviso no texto do dia.
+- Sem `mares.json` legível, a maré fica indefinida e conta como vazante (lado conservador).
+
+**Efeito esperado:** o caiaque pode sair 🔴 onde antes saía 🟢 ou 🟡. Nenhum dia fica mais otimista. O surfe não muda.
+
+**Testes:** `efeito-canal.test.mjs` (canalDoDia, horasVento), `avaliar-dia` com `canal` e `gerar-canal.test.mjs` (ligação com o gerador). Total: 143 aprovados, 0 falhas.
+Comparação com o gerador antigo, com a mesma previsão: só 03/12 mudou, ganhando o motivo do efeito canal. `k`, `s` e `cetesb` ficaram iguais.
+
+**Ainda não coberto:**
+- 🔎 Nenhum dia real mostrou o canal subindo a cor, porque 03/12 já era 🔴. Essa subida só está provada pelos testes.
+- 🔎 A janela do canal começa às 05h e o vento do dia, às 06h. Um vento sul forte às 05h pode ligar o 🔴 sem aparecer no vento mostrado do dia. É conservador.
+- 🔎 O `mares.json` vai até 31/12/2027. Depois disso o estado é indefinido, vale como vazante, e todo dia com vento sul acima de 12 nós vira 🔴.
+- ❓ O texto do dia repete o aviso de maré e arredonda o vento ("12 nós" para um valor acima de 12). Ajuste fica para outro commit.
+
+**Como desfazer:** `git revert` do commit desta entrada.
+
+
 ## 2026-11-29 · dados.yml: execução fica vermelha quando a geração de dados falha
 
 **Motivo:** em 29/11, às 04:42, o `gerar-dados.mjs` falhou (`UND_ERR_CONNECT_TIMEOUT` no `api.open-meteo.com`, 10 tentativas). O script manteve o `dados.json` anterior, como deveria. Mas, por causa do `continue-on-error`, o Actions mostrou ✅ verde, e ninguém foi avisado. A falha só foi percebida 6 h depois, pelo aviso DESATUALIZADO no site.
