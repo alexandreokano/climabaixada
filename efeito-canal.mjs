@@ -48,3 +48,18 @@ export function canalDoDia(modelos, date, estadoDe) {
   }));
   return efeitoCanal(doDia, estadoDe);
 }
+
+/* Monta a lista { hora, vento, dir } de UM modelo, a partir da resposta da Open-Meteo.
+   sub: { time: [...], wind_speed_10m: [...], wind_direction_10m: [...] }.
+   Hora sem número de vento ou de direção é descartada: nunca inventa valor. */
+export function horasVento(sub) {
+  const t = sub?.time, v = sub?.wind_speed_10m, d = sub?.wind_direction_10m;
+  if (!Array.isArray(t) || !Array.isArray(v) || !Array.isArray(d)) return [];
+  const out = [];
+  t.forEach((hora, i) => {
+    if (typeof hora === 'string' && typeof v[i] === 'number' && typeof d[i] === 'number') {
+      out.push({ hora, vento: v[i], dir: d[i] });
+    }
+  });
+  return out;
+}

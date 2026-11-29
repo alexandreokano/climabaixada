@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { efeitoCanal, estadoPadrao, canalDoDia } from './efeito-canal.mjs';
+import { efeitoCanal, estadoPadrao, canalDoDia, horasVento } from './efeito-canal.mjs';
 
 const h = (hh, vento, dir) => ({ hora: `2026-11-29T${hh}:00`, vento, dir });
 const vazante = () => 'vazante';
@@ -74,4 +74,30 @@ test('canalDoDia: sem horas ou sem modelos = null; enchente não ativa', () => {
   assert.equal(canalDoDia([], DIA, vazante), null);
   assert.equal(canalDoDia([[]], DIA, vazante), null);
   assert.equal(canalDoDia([[hx(DIA, '08', 20, 180)]], DIA, enchente), null);
+});
+
+/* ---- horasVento: transforma a resposta da Open-Meteo no formato do efeito canal ---- */
+test('horasVento: monta { hora, vento, dir } e descarta hora sem número', () => {
+  const sub = {
+    time: ['2026-11-29T05:00', '2026-11-29T06:00', '2026-11-29T07:00'],
+    wind_speed_10m: [14, null, 9],
+    wind_direction_10m: [180, 180, undefined]
+  };
+  assert.deepEqual(horasVento(sub), [{ hora: '2026-11-29T05:00', vento: 14, dir: 180 }]);
+});
+
+test('horasVento: campos ausentes dão lista vazia, sem erro', () => {
+  assert.deepEqual(horasVento(undefined), []);
+  assert.deepEqual(horasVento({ time: ['2026-11-29T05:00'] }), []);
+  assert.deepEqual(horasVento({ time: ['2026-11-29T05:00'], wind_speed_10m: [14] }), []);
+});
+
+test('horasVento + canalDoDia: vento sul de 14 nós às 05h ativa só no dia certo', () => {
+  const sub = {
+    time: ['2026-11-29T05:00', '2026-11-30T05:00'],
+    wind_speed_10m: [14, 14],
+    wind_direction_10m: [180, 180]
+  };
+  assert.deepEqual(canalDoDia([horasVento(sub)], '2026-11-29', vazante), { vento: 14, hora: '05' });
+  assert.equal(canalDoDia([horasVento(sub)], '2026-12-01', vazante), null);
 });
