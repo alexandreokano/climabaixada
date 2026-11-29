@@ -1,6 +1,6 @@
 {
   "versao": 1,
-  "avaliado_em": "2026-11-29T11:25:54-03:00",
+  "avaliado_em": "2026-11-29T11:51:00-03:00",
   "boletim_cetesb": "2026-11-26",
   "dias": [
     {
@@ -99,7 +99,7 @@
       "vento": "S até 12 nós (rajadas até 22 nós)",
       "ondas": "até 1,6 m · 6 s",
       "chuva": "chuvarada forte, cerca de 24,0 mm (pode contar que vem, 100%)",
-      "txt": "Não navegue: vento/rajadas acima do limite do caiaque; ondas acima de 1,0 m; chuva forte; efeito canal: vazante com vento sul. Vento sul acima de 12 nós: confira a maré; se estiver vazante, evite a Fortaleza da Barra e o Deck do Pescador. Os modelos divergem: adotei o mais conservador. ⚠️ Efeito canal: vazante com vento sul de 12 nós por volta das 12h. Evite a Fortaleza da Barra e o Deck do Pescador. Confirme a tábua de marés antes de sair."
+      "txt": "Não navegue: vento/rajadas acima do limite do caiaque; ondas acima de 1,0 m; chuva forte; efeito canal: vazante com vento sul. Os modelos divergem: adotei o mais conservador. ⚠️ Efeito canal: vazante com vento sul acima de 12 nós por volta das 12h. Evite a Fortaleza da Barra e o Deck do Pescador. Confirme a tábua de marés antes de sair."
     }
   ],
   "cetesb": {
