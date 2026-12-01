@@ -4,7 +4,9 @@ import { carregarRegras } from './carregar-regras.mjs';
 import { avaliarDia } from './avaliar-dia.mjs';
 
 /* Guarda: a regra do DIA (avaliar-dia.mjs) nunca pode ficar mais otimista que a da HORA (REGRAS em index.html).
-   Se alguém mudar um número em um lugar só, este teste falha. */
+   Os testes que usam R.xxx acompanham o REGRAS: provam que o dia obedece à regra, não que o número continua o mesmo.
+   Os testes "valores travados" usam números escritos à mão e falham de propósito se alguém mudar o número em REGRAS.
+   Mudou a regra de verdade? Atualize esses números junto e registre no CHANGELOG.md. */
 const R = carregarRegras();
 const base = { vento: 5, raj: 8, precip: 0, prob: 0, trov: false, onda: 0.5, per: 8, dir: 0 };
 const d = o => avaliarDia({ ...base, ...o });
@@ -57,4 +59,27 @@ test('chuva do dia: valores travados (10 mm vermelho, 2 mm amarelo, 60% amarelo)
   assert.equal(d({ prob: 60 }).k, 1);
   assert.equal(d({ prob: 59 }).s, 0);
   assert.equal(d({ prob: 60 }).s, 1);
+});
+
+
+test('vento, rajada e ondas do dia: valores travados (nós e metros escritos à mão)', () => {
+  // caiaque: vento 10 verde, 11 a 14 amarelo, 15 vermelho
+  assert.equal(d({ vento: 10 }).k, 0);
+  assert.equal(d({ vento: 10.01 }).k, 1);
+  assert.equal(d({ vento: 14.99 }).k, 1);
+  assert.equal(d({ vento: 15 }).k, 2);
+  // caiaque: rajada acima de 20 nós = vermelho
+  assert.notEqual(d({ raj: 20 }).k, 2);
+  assert.equal(d({ raj: 20.01 }).k, 2);
+  // caiaque: onda acima de 0,8 m = cautela; acima de 1,0 m = vermelho
+  assert.ok(d({ onda: 0.81 }).k >= 1);
+  assert.notEqual(d({ onda: 1.0 }).k, 2);
+  assert.equal(d({ onda: 1.01 }).k, 2);
+  // surfe: vento 15 já é vermelho no dia (regra do dia não separa terral)
+  assert.equal(d({ vento: 15 }).s, 2);
+  // surfe: onda acima de 1,0 m = amarelo; acima de 1,5 m = vermelho; abaixo de 0,3 m = amarelo
+  assert.ok(d({ onda: 1.01 }).s >= 1);
+  assert.notEqual(d({ onda: 1.5 }).s, 2);
+  assert.equal(d({ onda: 1.51 }).s, 2);
+  assert.ok(d({ onda: 0.29 }).s >= 1);
 });

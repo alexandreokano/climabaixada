@@ -2,6 +2,27 @@
 
 Formato: o que mudou, quando e se foi confirmado.
 
+## 2026-12-01 · Trava de valor do vento, rajada e ondas do dia (só teste, sem mudança de regra)
+
+**Motivo:** igual à trava da chuva. Os testes que leem `R.xxx` acompanham o `REGRAS`, então mudar um limite de vento, rajada ou onda em um lugar só não os quebrava.
+
+**Mudança:** 1 teste novo em `regras-fonte.test.mjs`, "vento, rajada e ondas do dia: valores travados", com números escritos à mão (nós e metros). O comentário no topo do arquivo foi corrigido: ele prometia que qualquer mudança de número falharia, e isso só vale para os testes de "valores travados".
+
+**Nenhuma regra de segurança mudou.** `index.html` e `avaliar-dia.mjs` ficaram como estavam.
+
+**Prova de regressão (01/12):** com `ventoVermelho:16` no `index.html`, o teste novo falhou (`1 !== 2`, linha 68) e os outros 7 de `regras-fonte.test.mjs` passaram. Com `15`, passa. O `index.html` foi restaurado com `git checkout`.
+
+**Testes:** 160 aprovados, 0 falhas (`node --test`).
+
+**Ainda não coberto:**
+- ❓ Só `ventoVermelho` foi mutado. Rajada e ondas estão no teste, mas a falha de cada limite não foi provada separadamente.
+- 🔎 `surfVentoVermelho:18` e `surfVentoOnshoreVermelho:15` são limites da hora. O dia usa 15 para o surfe, então o 18 não é travado por nenhum teste do dia.
+- ❓ `diaSurfOndaPouca`, `diaPeriodoVento` e `periodoCurto` não têm trava de valor.
+
+**Como desfazer:** `git revert` do commit desta entrada.
+
+
+
 ## 2026-12-01 · Trava de valor da chuva do dia (só teste, sem mudança de regra)
 
 **Motivo:** os testes de `regras-fonte.test.mjs` leem os limites de `REGRAS`, então só provam que o dia obedece à regra, não que o valor continua o mesmo. Mudar `diaChuvaVermelho` de 10 para 20 não quebrava nenhum teste.
