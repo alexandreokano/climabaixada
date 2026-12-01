@@ -77,7 +77,7 @@ test('vento, rajada e ondas do dia: valores travados (nós e metros escritos à 
   assert.equal(d({ onda: 1.01 }).k, 2);
   // surfe: vento 15 já é vermelho no dia (regra do dia não separa terral)
   assert.equal(d({ vento: 15 }).s, 2);
-  // surfe: onda acima de 1,0 m = amarelo; acima de 1,5 m = vermelho; abaixo de 0,3 m = amarelo
+  // surfe: onda acima de 1,0 m = amarelo; acima de 1,5 m = vermelho; mar pequeno também é amarelo (o teste só confere 0,29 m; o valor exato 0,4 m do dia NÃO está travado)
   assert.ok(d({ onda: 1.01 }).s >= 1);
   assert.notEqual(d({ onda: 1.5 }).s, 2);
   assert.equal(d({ onda: 1.51 }).s, 2);
