@@ -2,6 +2,29 @@
 
 Formato: o que mudou, quando e se foi confirmado.
 
+## 2026-12-01 · Janela de hoje e veredito automático com a mesma hora inicial
+
+**Motivo:** o veredito automático (`autoLvl`) contava horas que já passaram, enquanto a janela (`melhorJanela`) começava na próxima hora cheia. Os dois podiam discordar. Depois das 17h, o `bestRun` devolvia 🔴 "nenhuma janela segura", o que passava a ideia de mar ruim quando o que acabou foi o dia útil.
+
+**Decisões (01/12):** fim da janela às 18h. Com menos de 2 h úteis restantes hoje, o resultado é ⚪ "sem tempo útil hoje", nunca 🔴 e nunca 🟢. Dia manual 🔴 continua 🔴.
+
+**Mudanças (`index.html`):**
+- Nova `horaInicioJanela(di)`: hoje = próxima hora cheia; outros dias = 5h. É a fonte única da hora inicial.
+- `melhorJanela` e `autoLvl` passam a usá-la.
+- `bestRun`: quando a hora inicial passa de 16h, devolve ⚪ (`l:3`) em vez de 🔴.
+- `autoDays`: o texto trata o ⚪ ("sem tempo útil hoje").
+
+**Testes:** `janela-hoje.test.mjs`, 6 casos (3 falhavam antes e passam depois). Total: 166 aprovados, 0 falhas.
+
+**Limites conhecidos:**
+- Os dias vindos do `dados.json` (gerados pela Action) não conhecem o relógio. A regra vale para a janela e para os dias automáticos.
+- ❓ Não conferido se o veredito automático é recalculado quando o relógio avança ou só quando os dados carregam.
+- ❓ A tela depois das 16h não foi vista; só o teste cobre esse caso.
+- 🔎 Não há teste explícito de 16h01. O teste de 16h30 cobre a mesma faixa.
+
+**Como desfazer:** `git revert` do commit desta entrada.
+
+
 ## 2026-12-01 · Trava de valor do vento, rajada e ondas do dia (só teste, sem mudança de regra)
 
 **Motivo:** igual à trava da chuva. Os testes que leem `R.xxx` acompanham o `REGRAS`, então mudar um limite de vento, rajada ou onda em um lugar só não os quebrava.

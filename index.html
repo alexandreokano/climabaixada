@@ -599,7 +599,7 @@ function greyIf(){
 const AUTO_MAX=3; /* até quantos dias à frente calcular (0 = hoje). Máximo útil: 6 */
 function tsHours(di){const a=[];for(let h=6;h<=18;h++){const o=obs(di,h);if(o&&o.wc!=null&&o.wc>=95)a.push(h)}return a}
 function autoLvl(di,fn){
-  const b=bestRun(di,fn);
+  const b=bestRun(di,fn,horaInicioJanela(di));
   if(!b)return{l:3,b:null};
   let l=b.l;
   if(l==0&&tsHours(di).length)l=1; /* trovoada no dia: nunca 🟢 */
@@ -620,7 +620,7 @@ function autoDays(){
     d.ondas=wh!=null?`até ${wh.toFixed(1)} m`:'–';
     d.chuva=`${pp!=null?'chance até '+pp+'%, ':''}${volTxt(rn)}`;
     const ts=tsHours(i);
-    const jan=r=>!r.b?'sem dados':r.b.l==2?'sem janela segura':`melhor janela ${r.b.txt}${r.b.l==1?' (com cautela)':''}`;
+    const jan=r=>!r.b?'sem dados':r.b.l==3?'sem tempo útil hoje':r.b.l==2?'sem janela segura':`melhor janela ${r.b.txt}${r.b.l==1?' (com cautela)':''}`;
     d.txt=`⚙️ Avaliação automática pelos dados ao vivo (o Capitão ainda não atualizou). Caiaque: ${jan(kk)}. Surfe: ${jan(ss)}.${ts.length?` ⛈️ Trovoada prevista por volta das ${pad(ts[0])}h: fique em terra.`:''} Na dúvida, não saia.`;
   });
 }
@@ -938,7 +938,7 @@ function hourInfo(di,h){
 }
 function bestRun(di,fn,de){
   const h0=Math.max(5,Number.isInteger(de)?de:5);
-  if(h0>17)return{txt:'nenhuma janela segura',l:2};
+  if(h0>16)return{txt:'sem tempo útil hoje',l:3};
   const lv=[];for(let h=h0;h<=17;h++)lv.push(fn(hourInfo(di,h)).l);
   if(lv.every(x=>x==null))return null;
   for(const mx of[0,1]){
@@ -953,9 +953,10 @@ function bestRun(di,fn,de){
   return{txt:'nenhuma janela segura',l:2};
 }
 /* Fonte única da "melhor janela": só horas que ainda não passaram e nunca mais otimista que o veredito do dia */
+/* Hora em que a janela começa: hoje = próxima hora cheia; outros dias = 5h. Fonte única da janela e do veredito automático. */
+function horaInicioJanela(di){return DAYS[di].date==todayStr?Math.ceil(nowH()):5}
 function melhorJanela(di,fn,nivel){
-  const de=DAYS[di].date==todayStr?Math.ceil(nowH()):5;
-  return limitaJanela(nivel,bestRun(di,fn,de));
+  return limitaJanela(nivel,bestRun(di,fn,horaInicioJanela(di)));
 }
 
 /* ============ GRÁFICOS ============ */
