@@ -1145,13 +1145,13 @@ function cptecNote(di){
 }
 function resumo(){
   const di=S.day,D=DAYS[di],kw=melhorJanela(di,x=>x.k,D.k),sw=melhorJanela(di,x=>x.s,D.s);
-  const wtxt=w=>!w?'sem dados ao vivo':w.l==2?`<span aria-hidden="true">🛑</span> Nenhum horário seguro pra cair na água ${DAYS[di].date==todayStr?'no restante de hoje':'neste dia'}!`:`${EMO[w.l]} ${w.txt}${w.l==1?' (com cautela)':''}`;
+  const wtxt=(w,v='cair na água')=>!w?'sem dados ao vivo':w.l==2?`<span aria-hidden="true">🛑</span> Nenhum horário seguro pra ${v} ${DAYS[di].date==todayStr?'no restante de hoje':'neste dia'}!`:`${EMO[w.l]} ${w.txt}${w.l==1?' (com cautela)':''}`;
   return `<div class="card ${COL[nivelDoDia(D,'resumo')]}"><h2><span aria-hidden="true">🏄🛶🎣⚓</span> Esportes no Mar · ${D.lbl}</h2><h3>${EMO[nivelDoDia(D,'resumo')]} Avaliação do Capitão da Baixada</h3><div>${fmt(di)}</div>
   <div class="mut" style="margin-top:6px"><b>Números do Capitão:</b> Vento: ${D.vento} · Ondas: ${D.ondas} · Chuva: ${D.chuva}<br>Se o texto e os números não baterem, vale o mais cuidadoso.</div></div>
   ${subtabs()}
   <div class="grid five">
-  <div class="card ${COL[D.k]}"><h3><span aria-hidden="true">🛶</span> Caiaque</h3><div class="big">${EMO[D.k]} ${LBL[D.k]}</div><div class="mut">${kw&&kw.l==2?'':'<span aria-hidden="true">⏰</span> Melhor hora pra cair na água hoje: '}${wtxt(kw)}</div></div>
-   <div class="card ${COL[D.s]}"><h3><span aria-hidden="true">🏄</span> Surfe</h3><div class="big">${EMO[D.s]} ${['FAVORÁVEL','ALERTA','NÃO SURFE','SEM AVALIAÇÃO'][D.s]}</div><div class="mut">${sw&&sw.l==2?'':'<span aria-hidden="true">⏰</span> Melhor hora pra cair na água hoje: '}${wtxt(sw)}</div></div>
+<div class="card ${COL[D.k]}"><h3><span aria-hidden="true">🛶</span> Caiaque</h3><div class="big">${EMO[D.k]} ${LBL[D.k]}</div><div class="mut">${kw&&kw.l==2?'':'<span aria-hidden="true">⏰</span> Melhor hora pra cair na água hoje: '}${wtxt(kw,'remar')}</div></div>
+   <div class="card ${COL[D.s]}"><h3><span aria-hidden="true">🏄</span> Surfe</h3><div class="big">${EMO[D.s]} ${['FAVORÁVEL','ALERTA','NÃO SURFE','SEM AVALIAÇÃO'][D.s]}</div><div class="mut">${sw&&sw.l==2?'':'<span aria-hidden="true">⏰</span> Melhor hora pra cair na água hoje: '}${wtxt(sw,'surfar')}</div></div>
    <div class="card y"><h3><span aria-hidden="true">🎣</span> Pesca</h3><div class="big"><span aria-hidden="true">🟡</span> De terra</div><div class="mut">Veja a aba Pesca para as viradas de maré.</div></div>
    ${balCardSantos()}
    <div class="card y"><h3><span aria-hidden="true">⚓</span> Tráfego</h3><div class="big"><span aria-hidden="true">🟡</span> Atenção</div><div class="mut">Mais manobras ±2 h das viradas de maré. Fique fora do canal.</div></div>
