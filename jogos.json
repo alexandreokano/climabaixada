@@ -16,7 +16,7 @@
     {
       "date": "2026-12-02", "time": "21:30", "opp": "Botafogo",
       "lbl": "Qua 02/12 · 21h30",
-      "estadio": "Vila Belmiro", "local_confirmado": false
+      "estadio": "Vila Belmiro", "local_confirmado": true
     }
   ]
 }
