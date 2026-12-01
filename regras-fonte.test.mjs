@@ -45,3 +45,16 @@ test('surfe: limites de onda do dia nunca mais otimistas que os da hora', () => 
   assert.ok(d({ onda: R.surfOndaLimite + 0.01 }).s >= 1);
   assert.ok(d({ onda: R.surfOndaPouca - 0.01 }).s >= 1);
 });
+
+test('chuva do dia: valores travados (10 mm vermelho, 2 mm amarelo, 60% amarelo)', () => {
+  assert.equal(d({ precip: 9.99 }).k, 1);
+  assert.equal(d({ precip: 10 }).k, 2);
+  assert.equal(d({ precip: 9.99 }).s, 1);
+  assert.equal(d({ precip: 10 }).s, 2);
+  assert.equal(d({ precip: 1.99 }).k, 0);
+  assert.equal(d({ precip: 2 }).k, 1);
+  assert.equal(d({ prob: 59 }).k, 0);
+  assert.equal(d({ prob: 60 }).k, 1);
+  assert.equal(d({ prob: 59 }).s, 0);
+  assert.equal(d({ prob: 60 }).s, 1);
+});

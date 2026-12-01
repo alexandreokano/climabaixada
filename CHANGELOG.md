@@ -2,6 +2,23 @@
 
 Formato: o que mudou, quando e se foi confirmado.
 
+## 2026-12-01 · Trava de valor da chuva do dia (só teste, sem mudança de regra)
+
+**Motivo:** os testes de `regras-fonte.test.mjs` leem os limites de `REGRAS`, então só provam que o dia obedece à regra, não que o valor continua o mesmo. Mudar `diaChuvaVermelho` de 10 para 20 não quebrava nenhum teste.
+
+**Mudança:** 1 teste novo com números escritos à mão: chuva vermelha a partir de 10 mm, amarela a partir de 2 mm e chance amarela a partir de 60%, para caiaque e surfe.
+
+**Nenhuma regra de segurança mudou.** `index.html` e `avaliar-dia.mjs` ficaram como estavam.
+
+**Prova de regressão (01/12):** com `diaChuvaVermelho:20` no `index.html`, o teste novo falhou (`1 !== 2`). Com `10`, passa. O `index.html` foi restaurado com `git checkout`.
+
+**Testes:** 159 aprovados, 0 falhas (`node --test`).
+
+**Ainda não coberto:** os limites de vento, rajada e onda do dia têm o mesmo ponto cego. O comentário das linhas 6 e 7 de `regras-fonte.test.mjs` ainda diz mais do que os testes provam.
+
+**Como desfazer:** `git revert` do commit desta entrada.
+
+
 ## 2026-12-01 · Efeito canal lê os limites de REGRAS (fonte única)
 
 **Motivo:** `efeito-canal.mjs` repetia 12 nós e 112° a 248°, que já existem em `REGRAS` (`canalVento`, `canalDirMin`, `canalDirMax`). Mudar um lado e esquecer o outro era possível.
