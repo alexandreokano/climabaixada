@@ -2,6 +2,32 @@
 
 Formato: o que mudou, quando e se foi confirmado.
 
+## 2026-11-29 · Fonte única das regras (dia e hora), sem mudar nenhum limite
+
+**Motivo:** os limites do dia estavam escritos à mão em `avaliar-dia.mjs`, separados do `REGRAS` do `index.html`. Mudar um lado e esquecer o outro era possível. Princípio: fonte única de regra.
+
+**Mudanças (commit `7a6df28`):**
+- `REGRAS` (index.html) ganhou as chaves `dia*` e `diverge*`, com os mesmos valores que o dia já usava. Nenhuma chave de hora foi alterada.
+- `carregar-regras.mjs` lê `REGRAS` do `index.html` e valida as chaves. Se faltar o bloco do semáforo ou um número, dá erro. Nunca segue com regra velha ou faltando.
+- `avaliar-dia.mjs` passou a usar `REGRAS`. Mesmos limites, mesmos textos, e o efeito canal (`canal`) foi preservado.
+
+**Nenhuma regra de segurança mudou.** Os níveis 🟢🟡🔴 saem iguais aos de antes.
+
+**Provas:**
+- Uma cópia do `avaliar-dia.mjs` anterior foi comparada com a nova em cerca de 400 mil combinações, sem nenhuma diferença. Os arquivos temporários dessa comparação foram apagados.
+- 3 testes novos em `regras-fonte-unica.test.mjs`: mudar `REGRAS` muda o veredito do dia, mudar uma regra compartilhada com a hora muda o dia, e `REGRAS` sem número dá erro.
+- Suíte completa: **154 aprovados, 0 falhas** (`node --test`, 01/12/2026).
+- A Action `Atualizar dados.json` rodou depois do push: os 4 modelos responderam e o log terminou com `Gravado dados.json: 5 dias.`, sem erro de `SEMAFORO` nem de `REGRAS`.
+
+**Ainda não coberto:**
+- ❓ `efeito-canal.mjs` mantém os próprios limites (12 nós, 112° a 248°) em vez de ler `REGRAS`.
+- ❓ Se o log da Action veio de uma execução depois do commit `7a6df28`. Confira o commit no topo da execução.
+- 🔎 O dia continua um pouco mais cuidadoso que a hora em alguns limites (nomes `dia*`). Igualar seria mudança de regra e exigiria teste novo.
+- 🔎 Os 4 testes "DIVERGÊNCIA" ainda têm nome do problema antigo, embora verifiquem igualdade. É só o nome.
+
+**Como desfazer:** `git revert 7a6df28`.
+
+
 ## 2026-11-29 · Texto do aviso de efeito canal (sem mudança de regra)
 
 **Motivo:** o aviso no `dados.json` podia citar "se estiver vazante" mesmo quando o gerador já sabia, pela tábua de marés, que o efeito canal estava ativo. O texto foi acertado para não contradizer o cálculo.
