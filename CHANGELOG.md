@@ -14,8 +14,12 @@ Formato: o que mudou, quando e se foi confirmado.
 
 **Testes:** 160 aprovados, 0 falhas (`node --test`).
 
+**Provas de regressão adicionais (01/12, feitas depois do commit `d8b2acf`):**
+- `rajadaVermelho` de 20 para 21 no `index.html`: o teste "valores travados" falhou em `regras-fonte.test.mjs:73` (`1 !== 2`).
+- `ondaMax` de 1,0 para 1,1 no `index.html`: o mesmo teste falhou em `regras-fonte.test.mjs:77` (`1 !== 2`).
+- Com `ventoVermelho` de 15 para 16, já tinha falhado antes. Nos três casos o `index.html` foi restaurado com `git checkout` e `node --test` voltou a 160 aprovados, 0 falhas.
+
 **Ainda não coberto:**
-- ❓ Só `ventoVermelho` foi mutado. Rajada e ondas estão no teste, mas a falha de cada limite não foi provada separadamente.
 - 🔎 `surfVentoVermelho:18` e `surfVentoOnshoreVermelho:15` são limites da hora. O dia usa 15 para o surfe, então o 18 não é travado por nenhum teste do dia.
 - ❓ `diaSurfOndaPouca`, `diaPeriodoVento` e `periodoCurto` não têm trava de valor.
 
