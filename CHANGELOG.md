@@ -2,7 +2,7 @@
 
 Formato: o que mudou, quando e se foi confirmado.
 
-## 2026-11-29 · Fonte única das regras (dia e hora), sem mudar nenhum limite
+## 2026-12-01 · Fonte única das regras (dia e hora), sem mudar nenhum limite
 
 **Motivo:** os limites do dia estavam escritos à mão em `avaliar-dia.mjs`, separados do `REGRAS` do `index.html`. Mudar um lado e esquecer o outro era possível. Princípio: fonte única de regra.
 
