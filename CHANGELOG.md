@@ -2,6 +2,21 @@
 
 Formato: o que mudou, quando e se foi confirmado.
 
+## 2026-12-01 · Efeito canal lê os limites de REGRAS (fonte única)
+
+**Motivo:** `efeito-canal.mjs` repetia 12 nós e 112° a 248°, que já existem em `REGRAS` (`canalVento`, `canalDirMin`, `canalDirMax`). Mudar um lado e esquecer o outro era possível.
+
+**Mudanças:**
+- `efeito-canal.mjs` ganhou `criarEfeitoCanal(R)` e usa `carregarRegras()` (index.html). Falta número válido em qualquer das 3 chaves = erro (nunca segue com regra faltando, o que deixaria o aviso mais otimista).
+- Deixaram de ser exportados `LIM_VENTO_KT`, `DIR_MIN` e `DIR_MAX` (nenhum outro arquivo os usava). `HORA_INI` e `HORA_FIM` continuam no módulo: não são regra do semáforo por hora.
+- `efeitoCanal`, `canalDoDia`, `estadoPadrao` e `horasVento` continuam exportados com o mesmo comportamento.
+
+**Sem mudança de regra de segurança:** equivalência com o arquivo antigo em 7.680 combinações (vento, direção, maré, hora e dia), sem nenhuma diferença. Os testes anteriores passaram sem alteração.
+**Testes novos:** 4 em `efeito-canal-regras.test.mjs` (mudar `canalVento` e as direções muda o resultado, chave faltando dá erro, sem limite solto no código).
+
+**Como desfazer:** `git revert` do commit desta entrada.
+
+
 ## 2026-12-01 · Fonte única das regras (dia e hora), sem mudar nenhum limite
 
 **Motivo:** os limites do dia estavam escritos à mão em `avaliar-dia.mjs`, separados do `REGRAS` do `index.html`. Mudar um lado e esquecer o outro era possível. Princípio: fonte única de regra.
