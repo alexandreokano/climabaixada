@@ -919,9 +919,12 @@ function motivosAmarelos(d,sub){
   if(!d||d.auto||d.ext)return [];
   const v=d.amarelos;
   if(!v||typeof v!='object'||Array.isArray(v))return [];
-  if(d.s!==1||!Array.isArray(v.s)||sub=='caiaque')return [];
-  const s=v.s.filter(t=>typeof t=='string'&&t.trim());
-  return sub=='surfe'?s:[...new Set(s.map(t=>'Surfe: '+t))];
+  const lista=(x,nivel)=>nivel===1&&Array.isArray(x)?x.filter(t=>typeof t=='string'&&t.trim()):[];
+  const k=lista(v.k,d.k),s=lista(v.s,d.s);
+  if(sub=='surfe')return s;
+  if(sub=='caiaque')return k;
+  const r=[...k.map(t=>(s.includes(t)?'Caiaque e surfe: ':'Caiaque: ')+t),...s.filter(t=>!k.includes(t)).map(t=>'Surfe: '+t)];
+  return [...new Set(r)];
 }
 function motivosVermelhos(d,sub){
   if(!d||d.auto||d.ext)return [];
