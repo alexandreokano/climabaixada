@@ -1725,7 +1725,8 @@ function fitOne(){
 }
 window.addEventListener('resize',fitOne);
 function scrollSub(){
-  const el=(S.sub=='pesca'&&document.querySelector('#days'))||document.querySelector('.subtabs');if(!el)return;
+  const TOPO=['resumo','surf','caiaque'];
+  const el=(S.sub=='pesca'&&document.querySelector('#days'))||(TOPO.includes(S.sub)&&document.querySelector('#top3'))||document.querySelector('.subtabs');if(!el)return;
   window.scrollTo({top:Math.max(0,el.getBoundingClientRect().top+window.scrollY-8),behavior:'auto'});
 }
 function goTab(id){
