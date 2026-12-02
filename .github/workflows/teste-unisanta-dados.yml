@@ -1,0 +1,22 @@
+name: Teste UNISANTA (stations e params)
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  teste:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Consultar /stations e /params
+        env:
+          UNISANTA_API_KEY: ${{ secrets.UNISANTA_API_KEY }}
+        run: |
+          UA="ClimaBaixadaBot/1.0 (+https://climabaixada.com.br/)"
+          BASE="https://nph.unisanta.br/ssbs/api"
+          if [ -z "$UNISANTA_API_KEY" ]; then echo "Segredo vazio"; exit 1; fi
+          for ep in stations params; do
+            echo "=== /$ep ==="
+            code=$(curl -sS -m 30 -A "$UA" -H "apiKey: $UNISANTA_API_KEY" -o "/tmp/$ep.json" -w "%{http_code}" "$BASE/$ep")
+            echo "HTTP $code"
+            head -c 3000 "/tmp/$ep.json"
+            echo
+          done
