@@ -1,6 +1,7 @@
 # Handoff: Clima Baixada
 
-**Gerado em:** 01/12/2026 (terça), ~05h (America/Sao_Paulo); atualizado às 05h10 com a seção 5A (interface e produto) · **Responsável:** Alexandre
+**Gerado em 01/12/2026 ~05h; atualizado às 09h24 (seção 5A e mudanças de interface da manhã)·
+**Responsável:** Alexandre
 **Substitui** o handoff de 21/11. Para detalhes de etapas, riscos e decisões, a recapitulação de 28/11 e o registro "Fonte única das regras" de 01/12 continuam valendo. Aqui está o estado atual e o que mudou desde 21/11.
 
 **Legenda:** ✅ confirmado · 🔎 inferência · ❓ não verificado
@@ -21,6 +22,11 @@
    - Análises de 22/11 (painéis e prints do celular) e o roteiro da "versão 2" de 21/11: o que ainda vale está na **seção 5A**. O resto foi resolvido ou superado (ex.: "tábua acaba em 16/11 ou 30/11" não vale mais, o `mares.json` vai até 31/12/2027).
 
 ## 2. Situação em 01/12
+| Item | Estado |
+| --- | --- |
+| Motivo da hora no campo de informação (infoHTML, linha do const mot=) | ✅ Aparece em 🟡 e 🔴 na aba Surf (prints: 15h "trovoada prevista, chance de chuva 86%"; 11h "ondas 1.1 m: no limite"; 12h "ondas 1.0 m: no limite"). ❓ Caiaque não verificado: hoje não há hora 🟡 nessa aba (vai de verde direto para 🔴) |
+| Commit "Mostra o motivo das horas 🟡 e 🔴 no campo da hora" | ❓ Não sei se foi feito e publicado. Conferir com git status -sb e git log -1 |
+| Resumão: "remar" e "surfar" no lugar de "cair na água" (linhas 1153 e 1154) | ❓ O artefato foi entregue, mas não há confirmação de que foi aplicado. Conferir com grep -n "Melhor hora pra" index.html (esperado: 2 linhas) |
 
 | Item | Estado |
 |---|---|
@@ -44,6 +50,7 @@
 **Evolução da contagem de testes:** 79 (26/11) → 84 → 120 (28/11) → 145 (29/11, após o canal) → 151 (29/11) → **154 (01/12)**. 🔎 Os valores intermediários não foram todos reverificados. Registrar a contagem real a cada commit.
 
 ## 3. O que mudou desde 21/11 (resumo)
+- **Interface, 01/12:** o campo da hora mostra o motivo (v.r, a mesma lista do pop-up) quando o nível é 🟡 ou 🔴. Verde não mostra. Só exibição: não mexe em regra, então não exige teste novo nem CHANGELOG.
 - **Janelas e horas:** `limitaJanela` (22/11) e `limitaHora` (26/11): nenhum derivado é mais otimista que o veredito. Cobertos por testes (`hora-ligacao.test.mjs`, com prova de regressão).
 - **Cards de período:** `periodoInfo` com `PERIODO` congelado e `periodo.test.mjs` (25/11). ❓ Prova de regressão da renderização nunca feita.
 - **Maré:** `mare-tendencia.mjs`. Maré parada, indefinida ou ausente conta como vazante (segurança).
@@ -70,6 +77,9 @@
 7. **`jogos.json`:** 🔎 tinha Grêmio (23/11, já passou) e Botafogo (02/12, amanhã). ❓ Confirmar se o mando e a lista estão atualizados.
 8. **CETESB:** 🔎 a Action manteve o boletim de 26/11. Conferir o boletim vigente (semanal) e os textos fixos do HTML. Meta: ler `boletim_cetesb` do JSON em todos os textos.
 9. **Demais pendências:** ver a seção 5A (interface e produto) e, ainda, acessibilidade fase 2 (`.strip` por teclado, `aria-live`, emojis soltos).
+10. **Fechar a conferência do motivo no Caiaque.** Basta tocar numa barra 🟡 quando houver um dia assim (vento de 11 a 14 nós ou onda de 0,8 a 1,0 m) e mandar um print. 🔎 O código é o mesmo do Surf, então deve funcionar.
+11. **Rótulo "hoje" em dia futuro:** o texto "Melhor hora pra remar/surfar hoje" aparece também em dias como Qua 02. Decidir se vira "neste dia" quando o dia não for hoje.
+12. 🔎**Coerência hora × dia no Caiaque:** a hora pode ficar 🟡 com onda no limite de 1,0 m, enquanto o dia pode estar mais conservador. Não é contradição (o dia é mais cuidadoso de propósito), mas vale conferir com um caso real.
 
 ## 5A. Pendências de interface e produto (análises de 21 a 25/11, ainda abertas)
 
@@ -148,5 +158,7 @@ Pontos para investidor: a CETESB cobre só SP (outros estados têm outros órgã
 6. Há autorização da DHN para uso das marés?
 7. Dos itens da seção 5A, algum já foi feito nos ajustes de 13 a 26/11 (abas, ícones, "Ao vivo 12:20", vírgula decimal)?
 8. Qual item da seção 5A você quer atacar primeiro, depois de fechar `efeito-canal.mjs`?
+9. O commit do motivo nas horas 🟡 e 🔴 foi publicado? O site mostra o motivo depois do Command+Shift+R?
+10. A troca "remar"/"surfar" no Resumão foi aplicada?
 
 > Previsão de modelo não é certeza e não substitui a Marinha, a Defesa Civil, os Bombeiros nem o julgamento de quem vai à água. ⚪ é "sem avaliação", nunca "seguro".
