@@ -31,13 +31,22 @@ export function criarAvaliarDia(R) {
         if (vento >= R.ventoVermelho) vermelhos.k.push('vento de ' + fmt(vento) + ' nós (limite: ' + fmt(R.ventoVermelho) + ')');
         if (raj != null && raj > R.rajadaVermelho) vermelhos.k.push('rajadas de ' + fmt(raj) + ' nós (limite: ' + fmt(R.rajadaVermelho) + ')');
       }
-      else if (vento > R.ventoAmarelo || (raj != null && raj > R.diaRajadaAmarela)) { k = Math.max(k, 1); motivos.push('vento moderado ou rajadas'); }
+      else if (vento > R.ventoAmarelo || (raj != null && raj > R.diaRajadaAmarela)) {
+        k = Math.max(k, 1); motivos.push('vento moderado ou rajadas');
+        if (vento > R.ventoAmarelo) amarelos.k.push('vento de ' + fmt(vento) + ' nós (acima de ' + fmt(R.ventoAmarelo) + ')');
+        if (raj != null && raj > R.diaRajadaAmarela) amarelos.k.push('rajadas de ' + fmt(raj) + ' nós (acima de ' + fmt(R.diaRajadaAmarela) + ')');
+      }
     }
     if (onda != null) {
       if (onda > R.ondaMax) { k = 2; motivos.push('ondas acima de ' + um(R.ondaMax) + ' m'); vermelhos.k.push('ondas de ' + fmt(onda) + ' m (limite: ' + fmt(R.ondaMax) + ' m)'); }
-      else if (onda >= R.diaOndaAmarela) { k = Math.max(k, 1); motivos.push('ondas de até ' + um(onda) + ' m, perto do limite de ' + um(R.ondaMax) + ' m'); }
+      else if (onda >= R.diaOndaAmarela) {
+        k = Math.max(k, 1); motivos.push('ondas de até ' + um(onda) + ' m, perto do limite de ' + um(R.ondaMax) + ' m');
+        amarelos.k.push('ondas de ' + fmt(onda) + ' m (a partir de ' + fmt(R.diaOndaAmarela) + ' m)');
+      }
     }
-    if (per != null && per < R.periodoCurto && vento >= R.diaPeriodoVento) { k = Math.max(k, 1); motivos.push('mar curto e batido'); }
+    if (per != null && per < R.periodoCurto && vento >= R.diaPeriodoVento) {
+      k = Math.max(k, 1); motivos.push('mar curto e batido');
+      amarelos.k.push('mar curto e batido: período de ' + fmt(per) + ' s (abaixo de ' + fmt(R.periodoCurto) + ' s) com vento a partir de ' + fmt(R.diaPeriodoVento) + ' nós'); }
     if (trov || (precip != null && precip >= R.diaChuvaVermelho)) {
       k = 2;
       if (trov) motivos.push('risco de trovoadas');
@@ -45,7 +54,11 @@ export function criarAvaliarDia(R) {
       if (trov) vermelhos.k.push('trovoada prevista');
       if (precip != null && precip >= R.diaChuvaVermelho) vermelhos.k.push('chuva de ' + fmt(precip) + ' mm no dia (limite: ' + fmt(R.diaChuvaVermelho) + ' mm)');
     }
-    else if ((precip != null && precip >= R.diaChuvaAmarelo) || (prob != null && prob >= R.probChuva)) { k = Math.max(k, 1); motivos.push('pancadas de chuva'); }
+    else if ((precip != null && precip >= R.diaChuvaAmarelo) || (prob != null && prob >= R.probChuva)) {
+      k = Math.max(k, 1); motivos.push('pancadas de chuva');
+      if (precip != null && precip >= R.diaChuvaAmarelo) amarelos.k.push('chuva de ' + fmt(precip) + ' mm no dia (a partir de ' + fmt(R.diaChuvaAmarelo) + ' mm)');
+      if (prob != null && prob >= R.probChuva) amarelos.k.push('chance de chuva de ' + fmt(prob) + '% (a partir de ' + fmt(R.probChuva) + '%)');
+    }
 
     // Efeito canal: vazante (ou maré parada/indefinida) com vento sul acima de 12 nós em alguma hora de 05h a 17h.
     // `canal` vem calculado fora (efeito-canal.mjs). Só sobe o caiaque para 🔴; nunca desce. Só o valor true conta.
@@ -74,7 +87,8 @@ export function criarAvaliarDia(R) {
 
     const diverge = (onda != null && ondaMin != null && onda - ondaMin > R.divergeOnda) || (vento != null && ventoMin != null && vento - ventoMin > R.divergeVento);
     if (s !== 1) amarelos.s = []; // só o 🟡 mostra motivo amarelo: 🔴 vence e 🟢 não tem motivo
-    return { k, s, motivos, vermelhos, amarelos, sul, diverge };
+        if (k !== 1) amarelos.k = []; // só o 🟡 mostra motivo amarelo: 🔴 vence (inclusive efeito canal) e 🟢 não tem motivo
+        return { k, s, motivos, vermelhos, amarelos, sul, diverge };
   };
 }
 
