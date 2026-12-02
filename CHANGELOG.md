@@ -7,7 +7,7 @@ Formato: o que mudou, quando e se foi confirmado.
 **Motivo:** o dia aparecia 🟡 sem dizer por quê. Antes, só o 🔴 tinha motivo. Segurança primeiro: o motivo sai das mesmas condições que pintam a cor, então não pode contradizê-la.
 
 **Mudanças:**
-- `avaliar-dia.mjs`: `avaliarDia` devolve `amarelos.k` (caiaque) e `amarelos.s` (surfe), com valor e limite. A lista só existe quando a atividade está 🟡; se estiver 🔴 (inclusive pelo efeito canal), fica vazia. Commit `a6e70c4`.
+- `avaliar-dia.mjs`: `avaliarDia` devolve `amarelos.k` (caiaque) e `amarelos.s` (surfe), com valor e limite. A lista só existe quando a atividade está 🟡; se estiver 🔴 (inclusive pelo efeito canal), fica vazia. Commit `7628997`.
 - `gerar-dados.mjs`: grava `amarelos` no `dados.json`.
 - `index.html`: nova `motivosAmarelos(d, sub)`, no mesmo formato de `motivosVermelhos`. Surf mostra só os motivos do surfe e Caiaque só os do caiaque. As outras abas juntam os dois, sem repetir, com os rótulos "Caiaque:", "Surfe:" e "Caiaque e surfe:". Dia automático ou estendido nunca mostra motivo. A legenda da bola só chama a função quando o nível é 🟡.
 
