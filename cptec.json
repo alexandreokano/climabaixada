@@ -1,38 +1,14 @@
 {
-  "gerado_em": "2026-12-01T05:55:16.803Z",
+  "gerado_em": "2026-12-02T03:07:40.422Z",
   "fonte": "CPTEC/INPE (servicos.cptec.inpe.br), cidade 4748 (Santos)",
-  "atualizacao_cptec": "2026-11-30",
+  "atualizacao_cptec": "2026-12-01",
   "parcial": false,
   "itens": [
     {
-      "date": "2026-11-30",
-      "h": 9,
-      "wh": 0.7,
-      "ws": 1.9,
-      "wvd": "ESE",
-      "agit": "Fraco"
-    },
-    {
-      "date": "2026-11-30",
-      "h": 15,
-      "wh": 0.7,
-      "ws": 6,
-      "wvd": "ESE",
-      "agit": "Fraco"
-    },
-    {
-      "date": "2026-11-30",
-      "h": 18,
-      "wh": 0.7,
-      "ws": 9.9,
-      "wvd": "E",
-      "agit": "Fraco"
-    },
-    {
       "date": "2026-12-01",
       "h": 9,
       "wh": 0.7,
-      "ws": 3.1,
+      "ws": 3.9,
       "wvd": "E",
       "agit": "Fraco"
     },
@@ -40,7 +16,7 @@
       "date": "2026-12-01",
       "h": 15,
       "wh": 0.6,
-      "ws": 9.1,
+      "ws": 10.1,
       "wvd": "E",
       "agit": "Fraco"
     },
@@ -48,7 +24,7 @@
       "date": "2026-12-01",
       "h": 18,
       "wh": 0.6,
-      "ws": 7.8,
+      "ws": 5.8,
       "wvd": "E",
       "agit": "Fraco"
     },
@@ -56,7 +32,7 @@
       "date": "2026-12-02",
       "h": 9,
       "wh": 0.5,
-      "ws": 3.9,
+      "ws": 8.6,
       "wvd": "N",
       "agit": "Fraco"
     },
@@ -64,15 +40,39 @@
       "date": "2026-12-02",
       "h": 15,
       "wh": 0.5,
-      "ws": 5.4,
-      "wvd": "SW",
+      "ws": 9.1,
+      "wvd": "S",
       "agit": "Fraco"
     },
     {
       "date": "2026-12-02",
       "h": 18,
-      "wh": 0.5,
-      "ws": 9.1,
+      "wh": 0.4,
+      "ws": 8.6,
+      "wvd": "NE",
+      "agit": "Fraco"
+    },
+    {
+      "date": "2026-12-03",
+      "h": 9,
+      "wh": 0.6,
+      "ws": 7.4,
+      "wvd": "S",
+      "agit": "Fraco"
+    },
+    {
+      "date": "2026-12-03",
+      "h": 15,
+      "wh": 1,
+      "ws": 11.5,
+      "wvd": "SE",
+      "agit": "Fraco"
+    },
+    {
+      "date": "2026-12-03",
+      "h": 18,
+      "wh": 1.1,
+      "ws": 13,
       "wvd": "SE",
       "agit": "Fraco"
     }
