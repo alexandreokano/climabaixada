@@ -157,7 +157,7 @@ const dias = datas.map(date => {
   const ventoMin = F.length > 1 ? Math.min(...F.map(a => max(nums(a, 'wind_speed_10m')) ?? 0)) : vento;
   const dir = dirMedia(F);
   const canalInfo = canalDoDia(HORAS_VENTO, date, estadoDe);
-  const { k, s, vermelhos, motivos, sul, diverge } = avaliarDia({ vento, raj, precip, prob, trov, onda, per, ondaMin, ventoMin, dir, canal: canalInfo !== null });
+  const { k, s, vermelhos, amarelos, motivos, sul, diverge } = avaliarDia({ vento, raj, precip, prob, trov, onda, per, ondaMin, ventoMin, dir, canal: canalInfo !== null });
 
   const [dd, mm] = [date.slice(8, 10), date.slice(5, 7)];
   const lbl = NOMES[new Date(date + 'T12:00:00Z').getUTCDay()] + ' ' + dd;
@@ -175,7 +175,7 @@ const dias = datas.map(date => {
   }
 
   return {
-    date, lbl, k, s, vermelhos,
+    date, lbl, k, s, vermelhos, amarelos,
     vento: vento == null ? 'sem dados' : `${dir != null ? compass(dir) + ' ' : ''}até ${r0(vento)} nós${raj != null ? ' (rajadas até ' + r0(raj) + ' nós)' : ''}`,
     ondas: onda == null ? 'sem dados' : `até ${onda.toFixed(1).replace('.', ',')} m${per != null ? ' · ' + r0(per) + ' s' : ''}`,
     chuva: chuvaCaicara(precip ?? 0, prob, trov),

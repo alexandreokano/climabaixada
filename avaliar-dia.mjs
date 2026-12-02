@@ -21,7 +21,8 @@ export function criarAvaliarDia(R) {
     const sul = dir != null && dir > R.diaSulDe && dir < R.diaSulAte;
     const motivos = [];
     const vermelhos = { k: [], s: [] };
-
+    const amarelos = { k: [], s: [] };
+  
     // ----- Caiaque
     let k = 0;
     if (vento != null) {
@@ -55,20 +56,25 @@ export function criarAvaliarDia(R) {
 
     // ----- Surfe iniciante (o dia não tem direção confiável: assume vento do mar, o caso mais rígido)
     let s = 0;
-    if (onda != null && onda < R.diaSurfOndaPouca) { s = 1; }
-    if (onda != null && onda > R.surfOndaLimite) s = Math.max(s, 1);
+    if (onda != null && onda < R.diaSurfOndaPouca) { s = 1; amarelos.s.push('ondas de ' + fmt(onda) + ' m: mar pequeno (abaixo de ' + fmt(R.diaSurfOndaPouca) + ' m)'); }
+    if (onda != null && onda > R.surfOndaLimite) { s = Math.max(s, 1); amarelos.s.push('ondas de ' + fmt(onda) + ' m (acima de ' + fmt(R.surfOndaLimite) + ' m)'); }
     if (onda != null && onda > R.surfOndaGrande) { s = 2; vermelhos.s.push('ondas de ' + fmt(onda) + ' m (limite: ' + fmt(R.surfOndaGrande) + ' m)'); }
     if (vento != null && vento >= R.surfVentoOnshoreVermelho) { s = 2; vermelhos.s.push('vento de ' + fmt(vento) + ' nós (limite: ' + fmt(R.surfVentoOnshoreVermelho) + ')'); }
-    else if (vento != null && vento > R.ventoAmarelo) s = Math.max(s, 1);
+    else if (vento != null && vento > R.ventoAmarelo) { s = Math.max(s, 1); amarelos.s.push('vento de ' + fmt(vento) + ' nós (acima de ' + fmt(R.ventoAmarelo) + ')'); }
     if (trov || (precip != null && precip >= R.diaChuvaVermelho)) {
       s = 2;
       if (trov) vermelhos.s.push('trovoada prevista');
       if (precip != null && precip >= R.diaChuvaVermelho) vermelhos.s.push('chuva de ' + fmt(precip) + ' mm no dia (limite: ' + fmt(R.diaChuvaVermelho) + ' mm)');
     }
-    else if ((precip != null && precip >= R.diaChuvaAmarelo) || (prob != null && prob >= R.probChuva)) s = Math.max(s, 1);
+    else if ((precip != null && precip >= R.diaChuvaAmarelo) || (prob != null && prob >= R.probChuva)) {
+      s = Math.max(s, 1);
+      if (precip != null && precip >= R.diaChuvaAmarelo) amarelos.s.push('chuva de ' + fmt(precip) + ' mm no dia (a partir de ' + fmt(R.diaChuvaAmarelo) + ' mm)');
+      if (prob != null && prob >= R.probChuva) amarelos.s.push('chance de chuva de ' + fmt(prob) + '% (a partir de ' + fmt(R.probChuva) + '%)');
+    }
 
     const diverge = (onda != null && ondaMin != null && onda - ondaMin > R.divergeOnda) || (vento != null && ventoMin != null && vento - ventoMin > R.divergeVento);
-    return { k, s, motivos, vermelhos, sul, diverge };
+    if (s !== 1) amarelos.s = []; // só o 🟡 mostra motivo amarelo: 🔴 vence e 🟢 não tem motivo
+    return { k, s, motivos, vermelhos, amarelos, sul, diverge };
   };
 }
 
