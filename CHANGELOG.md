@@ -2,6 +2,27 @@
 
 Formato: o que mudou, quando e se foi confirmado.
 
+## 2026-12-02 · Motivos do 🟡 do surfe aparecem na legenda (sem mudar regra)
+
+**Motivo:** a legenda da bola explicava o 🔴 com valor e limite, mas o 🟡 só trazia uma frase genérica. Segurança primeiro: quem vê "Alerta" precisa saber o que pede cautela.
+
+**Mudanças:**
+- `avaliar-dia.mjs` devolve `amarelos: { k: [], s: [...] }`, com os motivos do surfe 🟡 (ondas pequenas ou acima de 1,0 m, vento acima de 10 nós, chuva de 2 mm ou mais, chance de chuva de 60% ou mais). Os motivos saem das mesmas condições que definem a cor e usam os limites de `REGRAS`. `amarelos.k` fica vazio: a regra do caiaque 🟡 ainda não foi escrita.
+- `gerar-dados.mjs` grava `amarelos` em cada dia do `dados.json`.
+- `index.html`: nova `motivosAmarelos(d, sub)` ao lado da `motivosVermelhos`. A `legBola` mostra os motivos quando a bola é 🟡. Na aba Surf aparecem os motivos do surfe. No Resumão, Pesca, Navio e Praia aparecem com o rótulo "Surfe:". Na aba Caiaque não aparece nada. Dia automático, dia estendido e campo inválido não mostram motivo.
+
+**Nenhum limite nem veredito mudou.** Só passou a existir texto novo.
+
+**Testes:** `avaliar-dia-amarelos.test.mjs` (9 casos, inclui a prova de que 🟡 e motivo andam juntos), 1 caso de ligação em `gerar-dados-cola.test.mjs` e `motivos-amarelos.test.mjs` (7 casos). Todos falhavam antes e passam depois. Total: 183 aprovados, 0 falhas.
+
+**Ainda não coberto:**
+- ❓ A tela não tem teste automático. O teste cobre a regra e a chamada, não o desenho.
+- ❓ Em dias que o `dados.json` ainda não tem `amarelos`, a legenda mostra só a frase genérica de sempre, sem erro.
+- ⏳ Motivos do caiaque 🟡: próxima etapa.
+
+**Como desfazer:** `git revert` dos commits desta entrada.
+
+
 ## 2026-12-01 · Janela de hoje e veredito automático com a mesma hora inicial
 
 **Motivo:** o veredito automático (`autoLvl`) contava horas que já passaram, enquanto a janela (`melhorJanela`) começava na próxima hora cheia. Os dois podiam discordar. Depois das 17h, o `bestRun` devolvia 🔴 "nenhuma janela segura", o que passava a ideia de mar ruim quando o que acabou foi o dia útil.

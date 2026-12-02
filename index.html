@@ -915,6 +915,14 @@ function nivelDoDia(d,sub){
   return Math.max(k,s);
 }
 /* Motivos do 🔴 do dia, por aba. Só devolve texto de atividade que está 🔴 (nível 2). Dia auto/ext (avaliação vencida) e campo inválido: lista vazia. */
+function motivosAmarelos(d,sub){
+  if(!d||d.auto||d.ext)return [];
+  const v=d.amarelos;
+  if(!v||typeof v!='object'||Array.isArray(v))return [];
+  if(d.s!==1||!Array.isArray(v.s)||sub=='caiaque')return [];
+  const s=v.s.filter(t=>typeof t=='string'&&t.trim());
+  return sub=='surfe'?s:[...new Set(s.map(t=>'Surfe: '+t))];
+}
 function motivosVermelhos(d,sub){
   if(!d||d.auto||d.ext)return [];
   const v=d.vermelhos;
@@ -1684,7 +1692,7 @@ function legBola(){
     `Para quem está começando, ${alvo} passa de um limite de segurança: onda alta, vento ou rajada forte, chuva forte ou risco de raios.`,
     'Não há avaliação válida para este dia. Cinza nunca quer dizer seguro.'
   ];
-  const mot=l===2?motivosVermelhos(d,S.sub):[];
+  const mot=l===2?motivosVermelhos(d,S.sub):l===1?motivosAmarelos(d,S.sub):[];
   return `<div class="note"><b>${EMO[l]} ${N[l]}</b> ${T[l]}${mot.length?`<br><b>Motivo${mot.length>1?'s':''} no dia:</b> ${mot.map(x=>escH(x)).join('; ')}.`:''}</div>`;
 }
 function render(){
