@@ -1,6 +1,6 @@
 {
   "versao": 1,
-  "avaliado_em": "2026-12-02T06:29:43-03:00",
+  "avaliado_em": "2026-12-02T07:09:32-03:00",
   "boletim_cetesb": "2026-11-26",
   "dias": [
     {
@@ -13,6 +13,13 @@
           "ondas de 1,12 m (limite: 1 m)"
         ],
         "s": []
+      },
+      "amarelos": {
+        "k": [],
+        "s": [
+          "ondas de 1,12 m (acima de 1 m)",
+          "chance de chuva de 90% (a partir de 60%)"
+        ]
       },
       "vento": "NW até 10 nós (rajadas até 19 nós)",
       "ondas": "até 1,1 m · 7 s",
@@ -35,6 +42,10 @@
           "chuva de 17,4 mm no dia (limite: 10 mm)"
         ]
       },
+      "amarelos": {
+        "k": [],
+        "s": []
+      },
       "vento": "SSE até 10 nós (rajadas até 20 nós)",
       "ondas": "até 1,5 m · 6 s",
       "chuva": "chuvarada forte, cerca de 17,4 mm (pode contar que vem, 100%)",
@@ -52,6 +63,10 @@
         "s": [
           "ondas de 1,86 m (limite: 1,5 m)"
         ]
+      },
+      "amarelos": {
+        "k": [],
+        "s": []
       },
       "vento": "ESE até 10 nós (rajadas até 19 nós)",
       "ondas": "até 1,9 m · 10 s",
@@ -73,6 +88,10 @@
           "chuva de 27,9 mm no dia (limite: 10 mm)"
         ]
       },
+      "amarelos": {
+        "k": [],
+        "s": []
+      },
       "vento": "NE até 8 nós (rajadas até 16 nós)",
       "ondas": "até 1,8 m · 12 s",
       "chuva": "chuvarada forte, cerca de 27,9 mm (pode contar que vem, 84%)",
@@ -92,6 +111,10 @@
           "ondas de 1,56 m (limite: 1,5 m)",
           "chuva de 24,4 mm no dia (limite: 10 mm)"
         ]
+      },
+      "amarelos": {
+        "k": [],
+        "s": []
       },
       "vento": "NE até 4 nós (rajadas até 12 nós)",
       "ondas": "até 1,6 m · 11 s",
