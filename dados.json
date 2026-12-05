@@ -1,6 +1,6 @@
 {
   "versao": 1,
-  "avaliado_em": "2026-12-05T15:11:08-03:00",
+  "avaliado_em": "2026-12-05T16:32:46-03:00",
   "boletim_cetesb": "2026-12-03",
   "dias": [
     {
@@ -57,7 +57,7 @@
       "s": 2,
       "vermelhos": {
         "k": [
-          "rajadas de 22,7 nós (limite: 20)",
+          "rajadas de 22,5 nós (limite: 20)",
           "ondas de 1,54 m (limite: 1 m)"
         ],
         "s": [
