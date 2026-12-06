@@ -1,6 +1,6 @@
 {
   "versao": 1,
-  "avaliado_em": "2026-12-06T04:49:47-03:00",
+  "avaliado_em": "2026-12-06T14:59:43-03:00",
   "boletim_cetesb": "2026-12-03",
   "dias": [
     {
@@ -10,94 +10,92 @@
       "s": 2,
       "vermelhos": {
         "k": [
-          "ondas de 1,64 m (limite: 1 m)"
+          "ondas de 1,66 m (limite: 1 m)",
+          "chuva de 11,8 mm no dia (limite: 10 mm)"
         ],
         "s": [
-          "ondas de 1,64 m (limite: 1,5 m)"
+          "ondas de 1,66 m (limite: 1,5 m)",
+          "chuva de 11,8 mm no dia (limite: 10 mm)"
         ]
       },
       "amarelos": {
         "k": [],
         "s": []
       },
-      "vento": "L até 4 nós (rajadas até 14 nós)",
-      "ondas": "até 1,6 m · 11 s",
-      "chuva": "pancada de chuva, cerca de 8,2 mm (pode contar que vem, 97%)",
-      "txt": "Não navegue: ondas acima de 1,0 m; pancadas de chuva. Os modelos divergem: adotei o mais conservador. Confirme a tábua de marés antes de sair."
+      "vento": "L até 5 nós (rajadas até 12 nós)",
+      "ondas": "até 1,7 m · 11 s",
+      "chuva": "pancada de chuva, cerca de 11,8 mm (pode contar que vem, 100%)",
+      "txt": "Não navegue: ondas acima de 1,0 m; chuva forte. Os modelos divergem: adotei o mais conservador. Confirme a tábua de marés antes de sair."
     },
     {
       "date": "2026-12-07",
       "lbl": "Seg 07",
       "k": 2,
-      "s": 1,
+      "s": 2,
       "vermelhos": {
         "k": [
-          "ondas de 1,5 m (limite: 1 m)"
+          "ondas de 1,54 m (limite: 1 m)"
         ],
-        "s": []
+        "s": [
+          "ondas de 1,54 m (limite: 1,5 m)"
+        ]
       },
       "amarelos": {
         "k": [],
-        "s": [
-          "ondas de 1,5 m (acima de 1 m)",
-          "vento de 12,3 nós (acima de 10)",
-          "chance de chuva de 83% (a partir de 60%)"
-        ]
+        "s": []
       },
-      "vento": "SSE até 12 nós (rajadas até 20 nós)",
+      "vento": "NNE até 8 nós (rajadas até 19 nós)",
       "ondas": "até 1,5 m · 12 s",
-      "chuva": "chuvisqueiro de vez em quando, cerca de 1,3 mm (pode contar que vem, 83%)",
-      "txt": "Não navegue: vento moderado ou rajadas; ondas acima de 1,0 m; pancadas de chuva. Vento sul acima de 12 nós: confira a maré; se estiver vazante, evite a Fortaleza da Barra e o Deck do Pescador. Os modelos divergem: adotei o mais conservador. Confirme a tábua de marés antes de sair."
+      "chuva": "chuvisqueiro de vez em quando, cerca de 4,1 mm (pode contar que vem, 84%)",
+      "txt": "Não navegue: vento moderado ou rajadas; ondas acima de 1,0 m; pancadas de chuva. Os modelos divergem: adotei o mais conservador. Confirme a tábua de marés antes de sair."
     },
     {
       "date": "2026-12-08",
       "lbl": "Ter 08",
-      "k": 1,
+      "k": 2,
       "s": 1,
       "vermelhos": {
-        "k": [],
+        "k": [
+          "ondas de 1,04 m (limite: 1 m)"
+        ],
         "s": []
       },
       "amarelos": {
-        "k": [
-          "rajadas de 15,7 nós (acima de 15)",
-          "ondas de 1 m (a partir de 0,8 m)",
-          "chuva de 2,5 mm no dia (a partir de 2 mm)",
-          "chance de chuva de 91% (a partir de 60%)"
-        ],
+        "k": [],
         "s": [
-          "chuva de 2,5 mm no dia (a partir de 2 mm)",
-          "chance de chuva de 91% (a partir de 60%)"
+          "ondas de 1,04 m (acima de 1 m)",
+          "chuva de 5,11 mm no dia (a partir de 2 mm)",
+          "chance de chuva de 90% (a partir de 60%)"
         ]
       },
-      "vento": "S até 7 nós (rajadas até 16 nós)",
+      "vento": "S até 9 nós (rajadas até 16 nós)",
       "ondas": "até 1,0 m · 11 s",
-      "chuva": "chuvisqueiro de vez em quando, cerca de 2,5 mm (pode contar que vem, 91%)",
-      "txt": "Atenção: vento moderado ou rajadas; ondas de até 1,0 m, perto do limite de 1,0 m; pancadas de chuva. Confirme a tábua de marés antes de sair."
+      "chuva": "pancada de chuva, cerca de 5,1 mm (pode contar que vem, 90%)",
+      "txt": "Não navegue: vento moderado ou rajadas; ondas acima de 1,0 m; pancadas de chuva. Confirme a tábua de marés antes de sair."
     },
     {
       "date": "2026-12-09",
       "lbl": "Qua 09",
       "k": 2,
-      "s": 2,
+      "s": 1,
       "vermelhos": {
         "k": [
-          "rajadas de 22 nós (limite: 20)",
-          "ondas de 1,14 m (limite: 1 m)",
-          "trovoada prevista"
+          "ondas de 1,16 m (limite: 1 m)"
         ],
-        "s": [
-          "trovoada prevista"
-        ]
+        "s": []
       },
       "amarelos": {
         "k": [],
-        "s": []
+        "s": [
+          "ondas de 1,16 m (acima de 1 m)",
+          "chuva de 3,94 mm no dia (a partir de 2 mm)",
+          "chance de chuva de 100% (a partir de 60%)"
+        ]
       },
-      "vento": "ESE até 8 nós (rajadas até 22 nós)",
-      "ondas": "até 1,1 m · 8 s",
-      "chuva": "pancada de chuva, cerca de 7,0 mm (pode contar que vem, 98%). Risco de raios: fora da água e longe do mar",
-      "txt": "Não navegue: vento/rajadas acima do limite do caiaque; ondas acima de 1,0 m; risco de trovoadas. Confirme a tábua de marés antes de sair."
+      "vento": "ESE até 8 nós (rajadas até 19 nós)",
+      "ondas": "até 1,2 m · 8 s",
+      "chuva": "chuvisqueiro de vez em quando, cerca de 3,9 mm (pode contar que vem, 100%)",
+      "txt": "Não navegue: vento moderado ou rajadas; ondas acima de 1,0 m; pancadas de chuva. Confirme a tábua de marés antes de sair."
     },
     {
       "date": "2026-12-10",
@@ -106,6 +104,7 @@
       "s": 1,
       "vermelhos": {
         "k": [
+          "rajadas de 20,8 nós (limite: 20)",
           "ondas de 1,1 m (limite: 1 m)"
         ],
         "s": []
@@ -113,14 +112,13 @@
       "amarelos": {
         "k": [],
         "s": [
-          "ondas de 1,1 m (acima de 1 m)",
-          "chance de chuva de 69% (a partir de 60%)"
+          "ondas de 1,1 m (acima de 1 m)"
         ]
       },
-      "vento": "L até 9 nós (rajadas até 19 nós)",
-      "ondas": "até 1,1 m · 11 s",
-      "chuva": "chuvisqueiro de vez em quando, cerca de 1,4 mm (tá armando chuva, 69%)",
-      "txt": "Não navegue: vento moderado ou rajadas; ondas acima de 1,0 m; pancadas de chuva. Os modelos divergem: adotei o mais conservador. Confirme a tábua de marés antes de sair."
+      "vento": "NE até 8 nós (rajadas até 21 nós)",
+      "ondas": "até 1,1 m · 10 s",
+      "chuva": "chuvisqueiro de vez em quando, cerca de 1,0 mm (tá armando chuva, 59%)",
+      "txt": "Não navegue: vento/rajadas acima do limite do caiaque; ondas acima de 1,0 m. Os modelos divergem: adotei o mais conservador. Confirme a tábua de marés antes de sair."
     }
   ],
   "cetesb": {
